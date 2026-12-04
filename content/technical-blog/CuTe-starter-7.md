@@ -132,7 +132,7 @@ ArithTuple(0,0) o (4,5):(_1@0,_1@1):
 如此，我们便可以得到逻辑坐标到TMA坐标的Layout映射。
 
 # mbarrier
-在讲解mbarrier之前，我们简单提一下Ampere时代的下的异步模型。Ampere引入的异步拷贝指令 cp.async 是绑定在当前线程/当前 Warp的异步队列上的。cp.async_commit_group 和 cp.async_wait_group 只能等待当前 Warp 之前发起的异步拷贝。但是在GMEM->SMEM的搬运中，我们通常是一个CTA block中的所有warp/线程共同搬运pipeline的一块，我们必须显式用__syncthreads()进行全局同步以保证进行mma之前该块全都是可用的。这导致的问题就是无论当前线程的数据有没有搬完，都必须等待所有线程搬完数据，这就导致了流水线的stall。
+在讲解mbarrier之前，我们简单提一下Ampere时代的下的异步模型。Ampere引入的异步拷贝指令 cp.async 是绑定在当前线程/当前 Warp的异步队列上的。cp.async_commit_group 和 cp.async_wait_group 只能提交或等待当前 Warp 之前发起的异步拷贝。但是在GMEM->SMEM的搬运中，我们通常是一个CTA block中的所有warp/线程共同搬运pipeline的一块，我们必须显式用__syncthreads()进行全局同步以保证进行mma之前该块全都是可用的。这导致的问题就是无论当前线程的数据有没有搬完，都必须等待所有线程搬完数据，这就导致了流水线的stall。
 
 {{< image src="sm80async.png" alt="cp.async" maxWidth="500px" caption="Ampere async pipeline">}}
 
@@ -140,34 +140,129 @@ ArithTuple(0,0) o (4,5):(_1@0,_1@1):
 
 {{< image src="mbarrier.png" alt="mbarrier" maxWidth="500px" caption="Hopper warp Specialize">}}
 
+
 ## 工作原理
-mbarrier是基于Shared Memory中的整个cluster可见的一块内存和TMA硬件计数器更新进行同步的，mbarrier将同步拆解为了三个解耦的阶段。
+mbarrier是基于Shared Memory中的整个cluster可见的一块内存和TMA硬件计数器更新进行同步的。这块内存大小为64比特，要求8字节对齐，所以我们通常通过`alignas(16) uint64_t`创建一个mbarrier。mbarrier的同步模型基于arrive-wait。调用 arrive() 意味着当前线程声明自己已经到达同步点，但它不必立即停止执行。调用 wait() 则等待相应阶段完成。
 
-### 初始化与期望设置（Init & Expect）
-在 Shared Memory 中声明一个 mbarrier 对象。再使用 `mbarrier.init.shared.b64`，告诉屏障需要等待多少资源到来。比如配合 TMA 使用时，设置 mbarrier.init 期待 1024 字节的数据。
+mbarrier内部会跟踪四个变量。分别是
+E(Expected Arrival Count)：每轮预期的 arrival 数
+A(Pending Arrival Count)：本轮还缺多少次 arrival
+T(Transcation Count)：本轮尚未完成的事务量，TMA load 中以字节为单位
+P(Phase bit)：当前轮次的奇偶位，0 或 1
 
-### 异步到达/通知（Arrive）
-无论是线程还是硬件引擎，完成一部分工作后都可以对屏障发起 arrive 标记，且发起后不会被阻塞，可以继续向下执行。
+只有 A == 0 且 T == 0，本轮才完成。 随后硬件自动翻转 P，并把 A 恢复为 E，供下一轮使用。因此通常只初始化一次，就能反复使用。
 
-TMA Auto-Arrive：TMA 每向 Shared Memory 写入完成指定字节的数据，TMA 硬件内部的逻辑会自动去递减mbarrier内部的字节计数器。
+我们下面结合CuTe的封装和PTX的语义来讲解mbarrier如何使用和mbarrier内部跟踪的标志位如何标志完成。
 
-线程 Arrive：某个线程完成了前置计算，调用 mbarrier.arrive，告诉屏障前置工作准备好了，然后该线程可以继续去干别的，不需要死等。
-
-### 条件等待与测试（Wait / Test）
-当某个线程需要真正使用数据时，才调用`mbarrier.wait`或`mbarrier.test_wait`。硬件检查当前阶段的计数器是否为0(e.g.即期待的数据/线程全部到达)。如果未满足只有需要这个数据的线程/Warp会被挂起。当前SM可以继续执行CTA中其他Warp
-
-## mbarrier CuTe Warpper
-
-CuTe为TMA提供了多个语义明确使用方便的c风格api。
+### 初始化
 ```CPP
 initialize_barrier(uint64_t& smem_barrier,                 // 64 bits user-manged barrier in smem
-                   int thread_count = 1);                   // Thread count expected to arrive/wait on this barrier
-
-set_barrier_transaction_bytes(uint64_t& smem_barrier,      // 64 bits user-manged barrier in smem
-                              uint32_t bytes);              // Number of bytes transfered by per TMA transaction
-
-wait_barrier(uint64_t& smem_barrier,                       // 64 bits user-manged barrier in smem
-             int phase_bit);                                // Current phase bit the barrier waiting to flip
-
-arrive_barrier(uint64_t& smem_barrier);                      // 64 bits user-manged barrier in smem
+                   int thread_count = 1)                   // Thread count expected to arrive on this barrier
+{
+#if defined(CUTE_ARCH_TMA_SM90_ENABLED)
+  uint32_t smem_int_ptr = cast_smem_ptr_to_uint(&smem_barrier);
+  asm volatile ("mbarrier.init.shared::cta.b64 [%0], %1;\n"
+    :: "r"(smem_int_ptr),
+       "r"(thread_count));
+#endif
+}
 ```
+初始化 initialize_barrier(bar, N) 后：
+
+E = N, A = N, T = 0, P = 0
+
+E 准确的含义是 expected arrival count，即每轮预期收到的 arrival 总量。在这些每次贡献一次 arrival 的接口里，就是相应调用的次数。
+
+例如：
+
+- 128 个线程，每个调用一次 arrive_barrier()：设置 thread_count = 128。
+- 1 个线程调用一次 set_barrier_transaction_bytes()，128 个线程调用 wait_barrier()：设置 thread_count = 1。
+- 4 个线程，各调用一次 set_barrier_transaction_bytes(bar, Bi)：设置 thread_count = 4，预期事务量累计为 B0 + B1 + B2 + B3。
+
+硬件按 arrival 计数，单个线程可以贡献多次arrive。
+
+
+### arrive and transcation count
+
+```CPP
+arrive_barrier(uint64_t& smem_barrier)                      // 64 bits user-manged barrier in smem
+{
+#if defined(CUTE_ARCH_TMA_SM90_ENABLED)
+  uint32_t smem_int_ptr = cast_smem_ptr_to_uint(&smem_barrier);
+  asm volatile(
+    "{\n"
+    ".reg .b64 state; \n"
+    "mbarrier.arrive.shared::cta.b64   state, [%0];\n"
+    "}\n"
+    :: "r"(smem_int_ptr));
+#endif
+}
+```
+这是最基础的arrive，执行该指令会使A--。
+```CPP
+set_barrier_transaction_bytes(uint64_t& smem_barrier,      // 64 bits user-manged barrier in smem
+                              uint32_t bytes)              // Number of bytes transfered by per TMA transaction
+{
+#if defined(CUTE_ARCH_TMA_SM90_ENABLED)
+  uint32_t smem_int_ptr = cast_smem_ptr_to_uint(&smem_barrier);
+  asm volatile ("mbarrier.arrive.expect_tx.shared::cta.b64 _, [%0], %1;\n"
+    :: "r"(smem_int_ptr),
+       "r"(bytes));
+#endif
+}
+```
+这条指令执行的是增加预期事务字节数（T），并同时 arrive 一次。得到的结果就是T+=bytes并且A--。
+
+对于绑定了这个 barrier 的 TMA load，拷贝完成后硬件会执行相应的 complete_tx，扣减 T。你能在 copy_sm90_tma.hpp (include/cute/arch/copy_sm90_tma.hpp:69) 中看到指令上的 mbarrier::complete_tx::bytes。
+
+
+### wait and phase bit
+phase_bit解决的是同一个 barrier 被反复使用时，等待者如何区分轮次的问题。这里有两个phase bit，一个是mbarrier中由硬件自动翻转的标志位，我们以P表示，其翻转发生在本轮完成时，另一个是线程私有的，用于跟踪当前线程等待哪个轮次的标志位，我们以phase bit表示，此标志位的翻转由编程者控制。
+
+```CPP
+wait_barrier(uint64_t& smem_barrier,                       // 64 bits user-manged barrier in smem
+             int phase_bit)                                // Current phase bit the barrier waiting to flip
+{
+#if defined(CUTE_ARCH_TMA_SM90_ENABLED)
+  uint32_t smem_int_ptr = cast_smem_ptr_to_uint(&smem_barrier);
+  asm volatile(
+    "{\n"
+    ".reg .pred                P1;\n"
+    "LAB_WAIT:\n"
+    "mbarrier.try_wait.parity.shared::cta.b64 P1, [%0], %1;\n"
+    "@P1                       bra DONE;\n"
+    "bra                   LAB_WAIT;\n"
+    "DONE:\n"
+    "}\n"
+    :: "r"(smem_int_ptr),
+       "r"(phase_bit));
+
+#endif
+}
+```
+它的含义是等待 phase_bit 所代表的那一轮P结束。即A == 0 且 T == 0时。此时A会恢复为E。
+
+如果没有P用于标志轮次，因为A的自动恢复，我们就会遇到错误等待的问题。我们来看这个例子
+
+以一个线程发起总共 4096 字节的 TMA load 为例：
+
+| 编号 | 时刻 | 剩余 arrival：A | 剩余字节：T | phase：P |
+|---|---|---:|---:|---:|
+| 1 | initialize_barrier(bar, 1) 后 | 1 | 0 | 0 |
+| 2 | set_barrier_transaction_bytes(bar, 4096) 后 | 0 | 4096 | 0 |
+| 3 | TMA 完成其中 2048 字节 | 0 | 2048 | 0 |
+| 4 | 全部完成，硬件进入下一轮 | 1，已重置 | 0 | 1 |
+
+如果线程在 3-4 之间发起wait，线程会看到A=0 T=2048，这时候等待T==0即可。但是如果线程在4之后发起wait，线程会看到A=1 T=0，线程会认为仍然不满足结束结束条件，导致错误的等待。
+
+我们这时候就可以理解标志位的作用了，但是如果线程在4之后发起wait，线程会看到A=1 T=0 P=1，此时虽然A！=0，但线程看到标志位P之后得知此mbarrier标记的是下一阶段，线程wait的P=0的阶段已经完成。值得注意的是，phase_bit并不会自动翻转，需要编程者显式在wait后调用phase_bit^=1。
+
+同时这里也有一个问题，P只有1bit，只能区分两个相邻的阶段，如果发生了两个阶段的相位差，可能会造成死锁的问题。
+
+这个例子也说明为什么 TMA 场景下常用 thread_count = 1：唯一的 arrival 来自发起线程执行的 set_barrier_transaction_bytes()，而数据是否传完由另一项 T 跟踪。
+
+如果把这里的 thread_count 错设成 128，实际只执行一次 arrival，那么即使 TMA 全部完成，仍然缺 127 次 arrival，等待也无法结束。
+
+
+# Wrap up
+硬件的异步性释放了

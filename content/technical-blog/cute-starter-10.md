@@ -1,5 +1,5 @@
 +++
-title = 'CuTe学习9-SM100 Tensor Memory and tcgen05'
+title = 'CuTe学习9-SM100'
 date = '2026-09-01T16:38:04+08:00'
 draft = true
 description = ''
