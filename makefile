@@ -1,11 +1,12 @@
-.PHONY: publish preview new setup-hugo install-hugo install-mobile-export-deps export build
+.PHONY: all publish preview new setup-hugo install-hugo install-mobile-export-deps export build
 
-all:
+all: build
 
 HUGO_MIN_VERSION := 0.146.0
 HUGO_VERSION ?= 0.146.0
 LOCAL_DIR := $(CURDIR)/.local
 export PATH := $(LOCAL_DIR)/bin:$(LOCAL_DIR)/mobile-export-venv/bin:$(PATH)
+HUGO := $(if $(wildcard .local/bin/hugo),$(LOCAL_DIR)/bin/hugo,hugo)
 MOBILE_PYTHON := $(LOCAL_DIR)/mobile-export-venv/bin/python
 
 MOBILE_SHOT_PORT := 13131
@@ -24,24 +25,24 @@ publish:
 	git push
 
 preview:
-	hugo server -D --bind 0.0.0.0
+	"$(HUGO)" server -D --bind 0.0.0.0
 
 build:
-	hugo --gc --minify
+	"$(HUGO)" --gc --minify
 
 setup-hugo:
 	@echo "==> Checking Hugo environment"
-	@if ! command -v hugo >/dev/null 2>&1; then \
+	@if ! command -v "$(HUGO)" >/dev/null 2>&1; then \
 		echo "error: hugo is not installed."; \
 		echo "run 'make install-hugo', then retry."; \
 		exit 1; \
 	fi
-	@hugo version
-	@if ! hugo version | grep -q '+extended'; then \
+	@"$(HUGO)" version
+	@if ! "$(HUGO)" version | grep -q '+extended'; then \
 		echo "error: this site requires Hugo extended."; \
 		exit 1; \
 	fi
-	@version=$$(hugo version | sed -n 's/.*hugo v\([0-9][0-9.]*\).*/\1/p'); \
+	@version=$$("$(HUGO)" version | sed -n 's/.*hugo v\([0-9][0-9.]*\).*/\1/p'); \
 	if [ -z "$$version" ] || [ "$$(printf '%s\n%s\n' '$(HUGO_MIN_VERSION)' "$$version" | sort -V | head -n 1)" != '$(HUGO_MIN_VERSION)' ]; then \
 		echo "error: Hugo >= $(HUGO_MIN_VERSION) is required"; exit 1; \
 	fi
@@ -62,11 +63,13 @@ setup-hugo:
 install-hugo:
 	@set -eu; \
 	case "$$(uname -s)-$$(uname -m)" in \
-		Linux-x86_64) arch=amd64 ;; Linux-aarch64) arch=arm64 ;; \
-		*) echo 'error: automatic Hugo installation supports Linux x86_64 and aarch64'; exit 1 ;; \
+		Linux-x86_64) platform=linux-amd64 ;; \
+		Linux-aarch64|Linux-arm64) platform=linux-arm64 ;; \
+		Darwin-x86_64|Darwin-arm64) platform=darwin-universal ;; \
+		*) echo 'error: automatic Hugo installation supports macOS and Linux on x86_64 and arm64'; exit 1 ;; \
 	esac; \
 	tmp=$$(mktemp -d); trap 'rm -rf "$$tmp"' EXIT; \
-	curl -fL --retry 3 "https://github.com/gohugoio/hugo/releases/download/v$(HUGO_VERSION)/hugo_extended_$(HUGO_VERSION)_linux-$${arch}.tar.gz" -o "$$tmp/hugo.tar.gz"; \
+	curl -fL --retry 3 "https://github.com/gohugoio/hugo/releases/download/v$(HUGO_VERSION)/hugo_extended_$(HUGO_VERSION)_$${platform}.tar.gz" -o "$$tmp/hugo.tar.gz"; \
 	tar -xzf "$$tmp/hugo.tar.gz" -C "$$tmp" hugo; \
 	mkdir -p "$(LOCAL_DIR)/bin"; \
 	install -m 755 "$$tmp/hugo" "$(LOCAL_DIR)/bin/hugo"; \
@@ -85,14 +88,15 @@ export:
 		pages="$(PAGE)"; \
 		batch=0; \
 	else \
-		pages=$$(hugo list all | awk -F, 'NR > 1 && $$9 == "page" && ($$10 == "technical-blog" || $$10 == "essays") { sub(/^https?:\/\/[^/]+/, "", $$8); print $$8 }'); \
+		pages=$$("$(HUGO)" list all | awk -F, 'NR > 1 && $$9 == "page" && ($$10 == "technical-blog" || $$10 == "essays") { sub(/^https?:\/\/[^/]+/, "", $$8); print $$8 }'); \
 		batch=1; \
 	fi; \
 	if [ -z "$$pages" ]; then echo 'error: no technical blog or essay pages were found'; exit 1; fi; \
-	tmp_log=$$(mktemp); \
-	tmp_pdf=$$(mktemp --suffix=.pdf); \
-	trap 'if [ -n "$$server_pid" ]; then kill $$server_pid >/dev/null 2>&1 || true; wait $$server_pid >/dev/null 2>&1 || true; fi; rm -f "$$tmp_log" "$$tmp_pdf"' EXIT; \
-	hugo server -D --bind 127.0.0.1 --port $(MOBILE_SHOT_PORT) >"$$tmp_log" 2>&1 & \
+	tmp_dir=$$(mktemp -d) || exit 1; \
+	tmp_log="$$tmp_dir/hugo.log"; \
+	tmp_pdf="$$tmp_dir/article.pdf"; \
+	trap 'if [ -n "$$server_pid" ]; then kill $$server_pid >/dev/null 2>&1 || true; wait $$server_pid >/dev/null 2>&1 || true; fi; rm -rf "$$tmp_dir"' EXIT; \
+	"$(HUGO)" server -D --bind 127.0.0.1 --port $(MOBILE_SHOT_PORT) >"$$tmp_log" 2>&1 & \
 	server_pid=$$!; \
 	for i in 1 2 3 4 5 6 7 8 9 10; do \
 		if grep -q 'Web Server is available at' "$$tmp_log"; then break; fi; \
@@ -155,4 +159,4 @@ new:
 	@slug=$$(printf '%s' "$(TITLE)" | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9]/-/g; s/-\{2,\}/-/g; s/^-//; s/-$$//'); \
 	if [ -z "$$slug" ]; then echo 'error: TITLE produced an empty slug'; exit 1; fi; \
 	if [ -e "content/$(SECTION)/$$slug.md" ]; then echo 'error: content/$(SECTION)/'$$slug'.md already exists'; echo 'tip: choose a different TITLE or rename/remove the existing file first'; exit 1; fi; \
-	hugo new "$(SECTION)/$$slug.md"
+	"$(HUGO)" new "$(SECTION)/$$slug.md"

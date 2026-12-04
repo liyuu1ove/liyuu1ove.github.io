@@ -1,524 +1,115 @@
-<!DOCTYPE html>
-<html lang="zh" dir="auto" data-theme="light">
-
-<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
-<meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<meta name="robots" content="index, follow">
-<title>CuTe学习0-CuTe简介 | 鲤鱼爱的神秘小屋</title>
-<meta name="keywords" content="CuTe">
-<meta name="description" content="简单介绍CuTe抽象">
-<meta name="author" content="liyuu1ove_">
-<link rel="canonical" href="http://localhost:1313/technical-blog/cute-starter-0/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.7f4a0b4bd8adefea2d8acdf9bcbadf0c42953f91b6cc04e5f46ac9858979100f.css" integrity="sha256-f0oLS9it7&#43;otis35vLrfDEKVP5G2zATl9GrJhYl5EA8=" rel="preload stylesheet" as="style">
-<link rel="icon" href="http://localhost:1313/favicon.ico">
-<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
-<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
-<link rel="apple-touch-icon" href="http://localhost:1313/apple-touch-icon.png">
-<link rel="mask-icon" href="http://localhost:1313/safari-pinned-tab.svg">
-<meta name="theme-color" content="#2e2e33">
-<meta name="msapplication-TileColor" content="#2e2e33">
-<link rel="alternate" hreflang="zh" href="http://localhost:1313/technical-blog/cute-starter-0/">
-<noscript>
-    <style>
-        #theme-toggle,
-        .top-link {
-            display: none;
-        }
-
-    </style>
-</noscript>
-<script>
-    if (localStorage.getItem("pref-theme") === "dark") {
-        document.querySelector("html").dataset.theme = 'dark';
-    }
-
-</script><script>
-  (function () {
-    var params = new URLSearchParams(window.location.search);
-    var forcedTheme = params.get("theme");
-    var exportMode = params.get("export");
-    if (forcedTheme === "dark" || forcedTheme === "light") {
-      document.documentElement.dataset.theme = forcedTheme;
-      localStorage.setItem("pref-theme", forcedTheme);
-    }
-    if (exportMode) {
-      document.documentElement.dataset.export = exportMode;
-      document.body && document.body.classList.add("export-" + exportMode);
-    }
-  })();
-</script>
-
-<style>
-  body,
-  .post-content,
-  .catalog-page,
-  .academic-home,
-  .about-block,
-  .news-list,
-  .compact-section,
-  .publication-body,
-  .search-page,
-  .searchbox-page input,
-  .nav-search input {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu,
-      Cantarell, "Open Sans", "Helvetica Neue", "PingFang SC", "Hiragino Sans GB",
-      "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", "WenQuanYi Micro Hei",
-      sans-serif;
-  }
-
-  code,
-  pre,
-  .catalog-date,
-  .academic-section h2 span {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
-      "Liberation Mono", "DejaVu Sans Mono", "Sarasa Mono SC",
-      "Noto Sans Mono CJK SC", monospace;
-  }
-</style>
-<meta property="og:url" content="http://localhost:1313/technical-blog/cute-starter-0/">
-  <meta property="og:site_name" content="鲤鱼爱的神秘小屋">
-  <meta property="og:title" content="CuTe学习0-CuTe简介">
-  <meta property="og:description" content="简单介绍CuTe抽象">
-  <meta property="og:locale" content="zh_cn">
-  <meta property="og:type" content="article">
-    <meta property="article:section" content="technical-blog">
-    <meta property="article:published_time" content="2026-05-28T16:29:15+08:00">
-    <meta property="article:modified_time" content="2026-05-28T16:29:15+08:00">
-    <meta property="article:tag" content="CuTe">
-
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="CuTe学习0-CuTe简介">
-  <meta name="twitter:description" content="简单介绍CuTe抽象">
-
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position":  1 ,
-      "name": "技术博客",
-      "item": "http://localhost:1313/technical-blog/"
-    }, 
-    {
-      "@type": "ListItem",
-      "position":  2 ,
-      "name": "CuTe学习0-CuTe简介",
-      "item": "http://localhost:1313/technical-blog/cute-starter-0/"
-    }
-  ]
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": "CuTe学习0-CuTe简介",
-  "name": "CuTe学习0-CuTe简介",
-  "description": "简单介绍CuTe抽象",
-  "keywords": [
-    "CuTe"
-  ],
-  "articleBody": "CuTe CuTe（CUDA Templates）是NVIDIA从CUTLASS 3.0版本开始推出的一个C++模板库。和传统意义上的矩阵库不同，CuTe并不是简单地提供一个gemm()接口，然后让用户快乐地把A、B、C丢进去等结果。它更像是一套用于描述GPU程序的元语言。我们用它描述数据如何排布，线程如何访问数据，数据如何在不同内存层级之间流动，最后如何映射到硬件矩阵乘法指令。\n如果说CUDA C++给了我们操控GPU庞大数量运算单元的能力，那么CuTe试图回答的是另一个问题：如何把一个高性能kernel里那些重复、复杂、容易写错的索引和搬运逻辑，抽象成可以组合、可以检查、可以在编译期优化掉的组件。\n博主认为，CuTe主要作用在如下三个方面，本文将按此顺序介绍CuTe的抽象。\n提供数据从内存排布到逻辑索引的映射原语 提供数据在各内存层级之间的搬运原语 提供数据做矩阵乘法的计算原语 本文对CuTe中的概念均浅尝辄止，目的是提供一个总览，而不是具体的深度到某个函数的用法。具体的用法和逻辑会在后面的文章中进一步介绍。\nWHY CuTe? 在学习CuTe之前，我们先看一下一个简单的GEMM kernel。\n1// C = A * B 2for (int m = 0; m \u003c M; ++m) { 3 for (int n = 0; n \u003c N; ++n) { 4 float acc = 0.0f; 5 for (int k = 0; k \u003c K; ++k) { 6 acc += A[m * K + k] * B[k * N + n]; 7 } 8 C[m * N + n] = acc; 9 } 10} 从数学角度看，这段代码已经可以正确完成矩阵运算了。但是从GPU性能角度看，这段代码几乎什么都没说清楚。\nA[m * K + k] 是行主序还是列主序？有没有padding？ 一个CTA算C矩阵的哪一块？一个warp算哪一块？一个thread算哪几个元素？ 全局内存读取是否合并访存？shared memory中是否会出现bank conflict？ 数据从global memory到shared memory，再到register，该由哪些线程搬？每个线程搬几个元素？ 最后的乘加是普通FMA，还是Tensor Core上的MMA指令？ 手写CUDA kernel时，这些问题通常会变成一大堆threadIdx.x、blockIdx.x、魔法数字、位运算和手算偏移。它们看起来很硬核，实际也确实很硬核，但是也很脆弱。改一个tile size，可能十几个地方都要跟着改；换一个数据布局，可能整个kernel的索引逻辑都得重写；想从SIMT FMA换成Tensor Core MMA，则又要重新组织线程和寄存器片段。\n1// instead of raw cuda... 2int offset = (blockIdx.x * 128 + threadIdx.x / 4) * lda + (threadIdx.x % 4) * 8; 3 4// We can use CuTe! 5auto layout1 = make_layout(make_shape(_2{}, _4{}), make_stride(_1{}, _2{})); 6int offset = layout1(make_coord(1, 3)); CuTe要解决的核心问题，就是把这些索引和搬运从手写整数表达式中抽出来，用类型系统和模板元编程来描述。这就是CuTe和普通工具库最大的区别。CuTe并不只是帮你少写几行代码，它希望你把索引计算分解为逻辑形状和内存排布的组合。然后这些组合在编译期被实例化，最终生成没有抽象开销的CUDA代码。\nLayout \u0026 Tensor CuTe中最基础，也是最重要的抽象是Layout和Tensor。他们描述了数据的逻辑布局和数据映射，是张量操作的最底层逻辑。\nLayout Layout描述的是从逻辑坐标到线性偏移的映射。更直白一点，Layout就是一个函数，输入逻辑坐标，输出物理地址偏移\n1offset = layout(coord); 以一个二维行主序矩阵为例\n1matrix shape = (2, 3) 2 3逻辑坐标: 4(0,0) (0,1) (0,2) 5(1,0) (1,1) (1,2) 6 7线性内存: 80 1 2 3 4 5 它的映射关系如下。\n1layout(0, 0) = 0 2layout(0, 1) = 1 3layout(0, 2) = 2 4layout(1, 0) = 3 5layout(1, 1) = 4 6layout(1, 2) = 5 如果我们把它写成一个公式，就是：\n1offset = row * 3 + col; 在CuTe里，这个“row * 3 + col”不会被散落在kernel的每个角落，而是被封装成Layout。一个Layout由Shape和Stride组成。\n1using namespace cute; 2 3auto layout = make_layout(make_shape(Int\u003c2\u003e{}, Int\u003c3\u003e{}), 4 make_stride(Int\u003c3\u003e{}, Int\u003c1\u003e{})); 这里Shape=(2,3)表示逻辑上这是一个2行3列的对象，Stride=(3,1)表示第0维走一步在线性内存中跳3个元素，第1维走一步跳1个元素。所以：\n1layout(1, 2) == 1 * 3 + 2 * 1 == 5 这件事看起来非常普通，但是它是CuTe世界观的起点。因为一旦Layout变成一个独立对象，我们就可以组合它、切分它、重排它、把它映射到线程上，而不是到处手写下标，或者使用冗长的表达式。Layout为索引计算提供了清晰的逻辑。\nShape \u0026 Stride CuTe在layout上做的另外一件事情就是将逻辑形状与索引解耦，即 Shape \u0026 Stride。相同的数据可以被排列分割为不同形状，而保持数据在内存中的排列不变。让我么看一个例子。\n1auto row_major = make_layout(make_shape(Int\u003c2\u003e{}, Int\u003c3\u003e{}), 2 make_stride(Int\u003c3\u003e{}, Int\u003c1\u003e{})); 3 4auto col_major = make_layout(make_shape(Int\u003c2\u003e{}, Int\u003c3\u003e{}), 5 make_stride(Int\u003c1\u003e{}, Int\u003c2\u003e{})); 同样是Shape=(2,3)，行主序和列主序只是Stride不同。\n对于不同的stride，相同的逻辑坐标会落在不同的内存地址上。\n1row_major(0, 1) = 1 2col_major(0, 1) = 2 这说明CuTe的Layout不是在描述“有一个二维数组”，而是在描述“一个逻辑二维坐标如何落到一段线性内存上”。这就是为什么CuTe可以非常自然地表达行主序、列主序、分块布局甚至是嵌套布局。\nTensor 如果说Layout是坐标到偏移的函数，那么Tensor就是把这个坐标映射到内存上。一个Tensor自己通常不拥有内存，它只是一个view。它知道底层数据从哪里开始，也知道逻辑坐标应该如何被翻译成线性偏移。\n1float* ptr = some_data[6]; 2 3auto layout = make_layout(make_shape(Int\u003c2\u003e{}, Int\u003c3\u003e{}), 4 make_stride(Int\u003c3\u003e{}, Int\u003c1\u003e{})); 5 6auto tensor = make_tensor(make_gmem_ptr(ptr), layout); 于是我们可以用逻辑坐标访问数据。\n1tensor(1, 2); 这比ptr[row * lda + col]多了一层抽象，但这层抽象在编译期大概率会被优化掉。更重要的是，它把“这块数据长什么样”和“这块数据在哪里”分开了。Layout提供这块数据的逻辑形状与排布信息。Pointer指定这块数据所在的内存位置(SMEM，GMEM，register,etc.)。Tensor则是Pointer + Layout，可以直接通过Tensor访问到内存。\nTensor可以被分割和重新组织，可以切给CTA，之后还可以继续切给warp，然后切给thread，我们都不需要手算原始矩阵的全局偏移，CuTe可以重新组织它的起点和Layout。\n1auto gA = make_tensor(make_gmem_ptr(A), make_shape(M, K)); 2 3// 取出当前CTA负责的tile 4auto tile_A = local_tile(gA, 5 make_shape(Int\u003c128\u003e{}, Int\u003c64\u003e{}), 6 make_coord(block_m, block_k)); Tensor的另一层抽象是解耦了数据搬运，在手写kernel的时候，我们总是需要在使用数据之前开辟内存再搬运数据。但是Tensor通过make_gmem_ptr()等函数为pointer打上tag。这个抽象为cute自动寻找数据搬运的最优算法提供了可能性，并且是在使用的时候再搬运，自动管理内存的生命周期。我们将在下一节里介绍。\nTiledCopy 理解Layout和Tensor之后，我们就可以进入第二个抽象：数据搬运。\nGPU上的矩阵乘法并不是直接从global memory里读两个数，然后立刻乘一下这么简单。一个典型的SM80高性能GEMM kernel中的数据搬运大概会经历如下路径。\n1global memory -\u003e shared memory -\u003e register -\u003e MMA -\u003e register -\u003e global memory 如果手写这部分代码，通常会看到很多这样的表达式。\n1int lane = threadIdx.x % 32; 2int row = lane / 8; 3int col = lane % 8; 4 5smem[row * smem_stride + col] = gmem[(global_row + row) * lda + global_col + col]; 这当然能写，而且很多经典CUDA教程都是这么写的。但问题是，当tile形状、线程数量、每线程搬运元素数量、数据类型、目标架构发生变化时，这种代码会快速膨胀。\nCuTe用TiledCopy来描述一组线程如何协作完成一次搬运。它的核心思想仍然是Layout：线程也可以有Layout，数据也可以有Layout，搬运就是把线程Layout映射到数据Layout上。为了防止代码过于混乱，作者在这里省略了很多变量的声明。具体的用法会在后面的文章中详细讲解。\n1auto tiled_copy = make_tiled_copy(copy_atom, //单次搬运使用的指令 2 thr_layout,//线程如何组织 3 val_layout);//每个线程内部搬哪些元素 这里可以先不用纠结每个参数的具体写法，只要理解它们的语义。然后我们可以把一个Tensor按照这个TiledCopy切给每个线程。\n1//按照tiled_copy描述的线程分工 2auto thr_copy = tiled_copy.get_thread_slice(threadIdx.x); 3 4auto src = thr_copy.partition_S(gmem_tensor); 5auto dst = thr_copy.partition_D(smem_tensor); 6//从src tensor搬运到dst tensor 7copy(tiled_copy, src, dst); 也就是说，我们不再直接写“第几个线程搬第几个元素”，而是先描述线程和数据的布局关系，再让CuTe帮我们展开成具体的每线程访问。当然，CuTe不是魔法棒。写出TiledCopy并不代表访存一定高效。它只是把访存模式变成了一个可组合、可检查、可替换的对象。真正的性能仍然取决于你选择的tile形状、线程布局、向量化宽度和目标硬件特性。\nTiledMMA 第三个抽象是计算，也就是TiledMMA。\n在现代NVIDIA GPU上，高性能GEMM通常不会使用普通的逐元素FMA，而是使用Tensor Core提供的MMA指令。比如在某些架构上，一个MMA指令可以完成一个小矩阵块的乘加。但是硬件MMA指令并不是一个简单的函数调用。它有固定的数据类型、固定的矩阵形状、固定的寄存器分片方式和固定的线程协作方式。手写时我们需要关心：\n一个warp内哪些lane持有A片段？ 哪些lane持有B片段？ 累加结果C分布在哪些寄存器里？ 多个MMA atom如何拼成更大的CTA tile？ CuTe把最小硬件MMA指令抽象成MMA_Atom，再把多个atom按照线程和数值布局组合成TiledMMA。\n1using MmaAtom = MMA_Atom\u003cSM80_16x8x16_F32F16F16F32_TN\u003e; 2 3auto tiled_mma = make_tiled_mma(MmaAtom{}, 4 Layout\u003cShape\u003c_2, _2, _1\u003e\u003e{}); 这段代码大概表达的是：底层使用SM80架构上的某个计算 16x8x16tile的MMA指令，然后把这些atom平铺成更大的计算结构。\n实际写kernel时，我们通常会从TiledMMA中取出当前线程负责的寄存器片段。\n1auto thr_mma = tiled_mma.get_thread_slice(threadIdx.x); 2 3auto tCrA = thr_mma.partition_fragment_A(sA); 4auto tCrB = thr_mma.partition_fragment_B(sB); 5auto tCrC = thr_mma.partition_fragment_C(c_shape); 6 7gemm(tiled_mma, tCrA, tCrB, tCrC); 这段代码和TiledCopy很像。我们不是手写每个lane拿哪些寄存器，而是先描述MMA的组织方式，再让CuTe根据这个组织方式切分Tensor和寄存器片段。\n讲到这里，我们就拥有了CuTe中组合出GEMM的所有积木，CuTe中的GEMM kernel大概是如下这种结构。\n1// 1. 用Layout/Tensor描述global memory中的A/B/C 2auto gA = make_tensor(make_gmem_ptr(A), ...); 3auto gB = make_tensor(make_gmem_ptr(B), ...); 4auto gC = make_tensor(make_gmem_ptr(C), ...); 5 6// 2. 切出当前CTA负责的tile 7auto tile_A = local_tile(gA, ...); 8auto tile_B = local_tile(gB, ...); 9auto tile_C = local_tile(gC, ...); 10 11// 3. 用TiledCopy把global memory搬到shared memory 12copy(tiled_copy_g2s, tile_A, smem_A); 13copy(tiled_copy_g2s, tile_B, smem_B); 14 15// 4. 用TiledMMA在register中计算 16gemm(tiled_mma, smem_A, smem_B, accum); 17 18// 5. 把结果写回global memory 19copy(tiled_copy_r2g, accum, tile_C); 这个框架看起来没有比手写CUDA简单，但是它的优势在于每个部分都变成了语义清晰的对象。我们可以换Layout，可以换Copy Atom，可以换MMA Atom，可以换tile shape，而不是在一堆整数下标中做考古。我们可以很简单地实验不同tile shape对性能的影响，而不用更改很多数值计算的逻辑。同时这样写出来的代码可读性极高，省去了阅读手写CUDA中无规则运算的困难。\nCuTe的编程思想 到这里我们可以总结一下CuTe的编程思想。CuTe表面上是一个C++模板库，实际上它强迫我们用一种更结构化的方式思考CUDA kernel。\n学习建议 CuTe的学习曲线非常陡。它难的地方不是单个概念，而是多个概念叠在一起之后，类型系统会把你带到一个非常抽象的地方。博主会按如下顺序来组织整个教程。\nLayout layout algebra Tensor SM80 TiledMMA和TiledCopy。 SM80 Dense HGEMM WalkThrough SM90 GMMA and TMA SM100 tcgen05 and TMEM SM100 Dense fp8 GEMM WalkThrough SM90 Fused Multi-head Attention SM100 Multi-Latent Attention SM100 Deepseek Sparse Attention 写在最后 CuTe的本质是一套面向GPU高性能计算的编译期抽象。它把过去手写CUDA kernel中最容易混乱的部分，也就是索引、布局、切分、搬运和硬件MMA映射，统一放进了类型系统和模板系统里。\n这带来的好处非常明显：代码可以组合，抽象可以优化，很多错误可以在编译期暴露，同一套逻辑也更容易适配不同tile shape和硬件指令。但代价同样明显：代码更抽象，类型更复杂，报错更难看，学习门槛也更高。不过学习CuTe仍然非常promising，CuTe可以说是现代算子开发皇冠上的明珠，基本所有基模厂都用CuTe来写sota算子(DeepGemm, KDA, etc.)，其能提供的粒度控制，自由度和性能不是其他任何一种语言能够比拟的。\n最后的最后 有的读者可能会有些疑惑，使用CuTe可以彻底消灭运行时计算索引的开销吗？这其实是一个美丽的误会。我们必须直面硬件的物理现实：threadIdx.x 是一个纯粹的运行时变量（只有当 GPU 核函数在硬件核心上跑起来、具体的线程被调度时，它才知道自己是谁）。既然 threadIdx.x 是动态的，那么它衍生出来的 lane, row, col 也必然只能在运行时由 GPU 的算术逻辑单元（CUDA core）现场计算。任何黑魔法都无法在编译期未卜先知。CuTe真正消灭的是Layout的编译期解算内存几何拓扑和防止更复杂的非二的幂次映射发生优化退化。但是CUDA core是可以与Tensor Core 并行计算的，这就是为什么cublas等高度优化的线性代数库仍然能几乎达到计算卡标称的吞吐。\n简单来说，CuTe消灭了基本上所有在编译期已知的数值计算。但是CuTe最大价值在于消灭程序员的心智开销，或者说增加代码的可读性。使用CuTe不一定能写出来性能最好的代码（当然，据作者经验，经常是比raw CUDA性能好很多），但是一定能写出来可读性很好的代码。\n最后的最后的最后 有的读者还可能会疑惑，CUTLASS和CuTe到底是什么关系呢，听起来好像我用CuTe也能组装出超高性能的GEMM，为什么还需要CUTLASS呢？简单的说，CuTe像一套高性能的赛车配件，但是你要亲手设计组装。CUTLASS像一个赛车工厂，用CuTe提供的高性能配件，自动地组装出高性能的赛车。回到计算上来，CuTe 是一个专注于“张量描述与硬件映射”的底层库。而 CUTLASS 是建立在 CuTe 之上、开箱即用的高性能矩阵乘法框架。CUTLASS会处理复杂的流水线与异步控制，边缘处理与对齐等一个实际的高性能的GEMM的kernel要考虑的所有事情。如果你要写一个规整的，传统的gemm-like (batched-gemm，grouped-gemm，etc.) kernel，那么CUTLASS将是你的不二之选。但是如果是实现Flash Attention这种访存模式和gemm不同的kernel，CuTe将是最强而有力的工具。\n",
-  "wordCount" : "617",
-  "inLanguage": "zh",
-  "datePublished": "2026-05-28T16:29:15+08:00",
-  "dateModified": "2026-05-28T16:29:15+08:00",
-  "author":{
-    "@type": "Person",
-    "name": "liyuu1ove_"
-  },
-  "mainEntityOfPage": {
-    "@type": "WebPage",
-    "@id": "http://localhost:1313/technical-blog/cute-starter-0/"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "鲤鱼爱的神秘小屋",
-    "logo": {
-      "@type": "ImageObject",
-      "url": "http://localhost:1313/favicon.ico"
-    }
-  }
-}
-</script>
-</head>
-<body id="top">
-    <header class="header">
-  <nav class="header-nav">
-    <div class="logo"><a href="/" accesskey="h" title="鲤鱼爱的神秘小屋 (Alt + H)">鲤鱼爱的神秘小屋</a>
-      <div class="logo-switches">
-        <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
-          <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-          <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="5"></circle>
-            <line x1="12" y1="1" x2="12" y2="3"></line>
-            <line x1="12" y1="21" x2="12" y2="23"></line>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-            <line x1="1" y1="12" x2="3" y2="12"></line>
-            <line x1="21" y1="12" x2="23" y2="12"></line>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-          </svg>
-        </button>
-        <span class="nav-sep">|</span>
-        <ul class="lang-menu">
-          <li>
-            <a href="/en/" title="English" aria-label="English">English</a>
-          </li>
-        </ul>
-      </div>
-    </div><ul id="menu" class="menu">
-      <li>
-        <a href="/" title="主页">
-          <span>主页</span>
-        </a>
-      </li>
-      <li>
-        <a href="/about/" title="关于我">
-          <span>关于我</span>
-        </a>
-      </li>
-      <li>
-        <a href="/publications/" title="发表">
-          <span>发表</span>
-        </a>
-      </li>
-      <li>
-        <a href="/technical-blog/" title="技术博客">
-          <span>技术博客</span>
-        </a>
-      </li>
-      <li>
-        <a href="/essays/" title="科研之外">
-          <span>科研之外</span>
-        </a>
-      </li>
-    </ul>
-
-    <form class="nav-search" action="/search/" method="get" role="search">
-      <label class="nav-search-label" for="nav-search-input">搜索</label>
-      <input
-        id="nav-search-input"
-        name="q"
-        type="search"
-        autocomplete="off"
-        placeholder="搜索文章"
-      >
-      <button class="nav-search-button" type="submit" aria-label="打开搜索">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="11" cy="11" r="7"></circle>
-          <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
-        </svg>
-      </button>
-    </form>
-  </nav>
-</header>
-<main class="main">
-
-<article class="post-single">
-  <header class="post-header">
-    
-    <h1 class="post-title entry-hint-parent">
-      CuTe学习0-CuTe简介
-    </h1>
-    <div class="post-description">
-      简单介绍CuTe抽象
-    </div>
-    <div class="post-meta"><span title='2026-05-28 16:29:15 +0800 +0800'>2026年5月28日</span>&nbsp;·&nbsp;<span>阅读此文大概需要38分钟</span>&nbsp;·&nbsp;<span>liyuu1ove_</span>
-
-</div>
-  </header> 
-  <div class="post-content md-content"><h1 id="cute">CuTe<a hidden class="anchor" aria-hidden="true" href="#cute">#</a></h1>
-<p>CuTe（CUDA Templates）是NVIDIA从CUTLASS 3.0版本开始推出的一个C++模板库。和传统意义上的矩阵库不同，CuTe并不是简单地提供一个<code>gemm()</code>接口，然后让用户快乐地把A、B、C丢进去等结果。它更像是一套用于描述GPU程序的元语言。我们用它描述数据如何排布，线程如何访问数据，数据如何在不同内存层级之间流动，最后如何映射到硬件矩阵乘法指令。</p>
-<p>如果说CUDA C++给了我们操控GPU庞大数量运算单元的能力，那么CuTe试图回答的是另一个问题：如何把一个高性能kernel里那些重复、复杂、容易写错的索引和搬运逻辑，抽象成可以组合、可以检查、可以在编译期优化掉的组件。</p>
-<p>博主认为，CuTe主要作用在如下三个方面，本文将按此顺序介绍CuTe的抽象。</p>
-<ul>
-<li>提供数据从内存排布到逻辑索引的映射原语</li>
-<li>提供数据在各内存层级之间的搬运原语</li>
-<li>提供数据做矩阵乘法的计算原语</li>
-</ul>
-<p>本文对CuTe中的概念均浅尝辄止，目的是提供一个总览，而不是具体的深度到某个函数的用法。具体的用法和逻辑会在后面的文章中进一步介绍。</p>
-<h1 id="why-cute">WHY CuTe?<a hidden class="anchor" aria-hidden="true" href="#why-cute">#</a></h1>
-<p>在学习CuTe之前，我们先看一下一个简单的GEMM kernel。</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-C++" data-lang="C++"><span class="line"><span class="ln"> 1</span><span class="cl"><span class="c1">// C = A * B
-</span></span></span><span class="line"><span class="ln"> 2</span><span class="cl"><span class="c1"></span><span class="k">for</span> <span class="p">(</span><span class="kt">int</span> <span class="n">m</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">m</span> <span class="o">&lt;</span> <span class="n">M</span><span class="p">;</span> <span class="o">++</span><span class="n">m</span><span class="p">)</span> <span class="p">{</span>
-</span></span><span class="line"><span class="ln"> 3</span><span class="cl">    <span class="k">for</span> <span class="p">(</span><span class="kt">int</span> <span class="n">n</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="n">N</span><span class="p">;</span> <span class="o">++</span><span class="n">n</span><span class="p">)</span> <span class="p">{</span>
-</span></span><span class="line"><span class="ln"> 4</span><span class="cl">        <span class="kt">float</span> <span class="n">acc</span> <span class="o">=</span> <span class="mf">0.0f</span><span class="p">;</span>
-</span></span><span class="line"><span class="ln"> 5</span><span class="cl">        <span class="k">for</span> <span class="p">(</span><span class="kt">int</span> <span class="n">k</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">k</span> <span class="o">&lt;</span> <span class="n">K</span><span class="p">;</span> <span class="o">++</span><span class="n">k</span><span class="p">)</span> <span class="p">{</span>
-</span></span><span class="line"><span class="ln"> 6</span><span class="cl">            <span class="n">acc</span> <span class="o">+=</span> <span class="n">A</span><span class="p">[</span><span class="n">m</span> <span class="o">*</span> <span class="n">K</span> <span class="o">+</span> <span class="n">k</span><span class="p">]</span> <span class="o">*</span> <span class="n">B</span><span class="p">[</span><span class="n">k</span> <span class="o">*</span> <span class="n">N</span> <span class="o">+</span> <span class="n">n</span><span class="p">];</span>
-</span></span><span class="line"><span class="ln"> 7</span><span class="cl">        <span class="p">}</span>
-</span></span><span class="line"><span class="ln"> 8</span><span class="cl">        <span class="n">C</span><span class="p">[</span><span class="n">m</span> <span class="o">*</span> <span class="n">N</span> <span class="o">+</span> <span class="n">n</span><span class="p">]</span> <span class="o">=</span> <span class="n">acc</span><span class="p">;</span>
-</span></span><span class="line"><span class="ln"> 9</span><span class="cl">    <span class="p">}</span>
-</span></span><span class="line"><span class="ln">10</span><span class="cl"><span class="p">}</span>
-</span></span></code></pre></div><p>从数学角度看，这段代码已经可以正确完成矩阵运算了。但是从GPU性能角度看，这段代码几乎什么都没说清楚。</p>
-<ol>
-<li><code>A[m * K + k]</code> 是行主序还是列主序？有没有padding？</li>
-<li>一个CTA算C矩阵的哪一块？一个warp算哪一块？一个thread算哪几个元素？</li>
-<li>全局内存读取是否合并访存？shared memory中是否会出现bank conflict？</li>
-<li>数据从global memory到shared memory，再到register，该由哪些线程搬？每个线程搬几个元素？</li>
-<li>最后的乘加是普通FMA，还是Tensor Core上的MMA指令？</li>
-</ol>
-<p>手写CUDA kernel时，这些问题通常会变成一大堆<code>threadIdx.x</code>、<code>blockIdx.x</code>、魔法数字、位运算和手算偏移。它们看起来很硬核，实际也确实很硬核，但是也很脆弱。改一个tile size，可能十几个地方都要跟着改；换一个数据布局，可能整个kernel的索引逻辑都得重写；想从SIMT FMA换成Tensor Core MMA，则又要重新组织线程和寄存器片段。</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-C++" data-lang="C++"><span class="line"><span class="ln">1</span><span class="cl"><span class="c1">// instead of raw cuda... 
-</span></span></span><span class="line"><span class="ln">2</span><span class="cl"><span class="c1"></span><span class="kt">int</span> <span class="n">offset</span> <span class="o">=</span> <span class="p">(</span><span class="n">blockIdx</span><span class="p">.</span><span class="n">x</span> <span class="o">*</span> <span class="mi">128</span> <span class="o">+</span> <span class="n">threadIdx</span><span class="p">.</span><span class="n">x</span> <span class="o">/</span> <span class="mi">4</span><span class="p">)</span> <span class="o">*</span> <span class="n">lda</span> <span class="o">+</span> <span class="p">(</span><span class="n">threadIdx</span><span class="p">.</span><span class="n">x</span> <span class="o">%</span> <span class="mi">4</span><span class="p">)</span> <span class="o">*</span> <span class="mi">8</span><span class="p">;</span>
-</span></span><span class="line"><span class="ln">3</span><span class="cl">
-</span></span><span class="line"><span class="ln">4</span><span class="cl"><span class="c1">// We can use CuTe!
-</span></span></span><span class="line"><span class="ln">5</span><span class="cl"><span class="c1"></span><span class="k">auto</span> <span class="n">layout1</span> <span class="o">=</span> <span class="n">make_layout</span><span class="p">(</span><span class="n">make_shape</span><span class="p">(</span><span class="n">_2</span><span class="p">{},</span> <span class="n">_4</span><span class="p">{}),</span> <span class="n">make_stride</span><span class="p">(</span><span class="n">_1</span><span class="p">{},</span> <span class="n">_2</span><span class="p">{}));</span>
-</span></span><span class="line"><span class="ln">6</span><span class="cl"><span class="kt">int</span> <span class="n">offset</span> <span class="o">=</span> <span class="n">layout1</span><span class="p">(</span><span class="n">make_coord</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">));</span>
-</span></span></code></pre></div><p>CuTe要解决的核心问题，就是把这些索引和搬运从手写整数表达式中抽出来，用类型系统和模板元编程来描述。这就是CuTe和普通工具库最大的区别。CuTe并不只是帮你少写几行代码，它希望你把索引计算分解为逻辑形状和内存排布的组合。然后这些组合在编译期被实例化，最终生成没有抽象开销的CUDA代码。</p>
-<h1 id="layout--tensor">Layout &amp; Tensor<a hidden class="anchor" aria-hidden="true" href="#layout--tensor">#</a></h1>
-<p>CuTe中最基础，也是最重要的抽象是<code>Layout</code>和<code>Tensor</code>。他们描述了数据的逻辑布局和数据映射，是张量操作的最底层逻辑。</p>
-<h2 id="layout">Layout<a hidden class="anchor" aria-hidden="true" href="#layout">#</a></h2>
-<p><code>Layout</code>描述的是从逻辑坐标到线性偏移的映射。更直白一点，Layout就是一个函数，输入逻辑坐标，输出物理地址偏移</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-C++" data-lang="C++"><span class="line"><span class="ln">1</span><span class="cl"><span class="n">offset</span> <span class="o">=</span> <span class="n">layout</span><span class="p">(</span><span class="n">coord</span><span class="p">);</span>
-</span></span></code></pre></div><p>以一个二维行主序矩阵为例</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-plain" data-lang="plain"><span class="line"><span class="ln">1</span><span class="cl">matrix shape = (2, 3)
-</span></span><span class="line"><span class="ln">2</span><span class="cl">
-</span></span><span class="line"><span class="ln">3</span><span class="cl">逻辑坐标:
-</span></span><span class="line"><span class="ln">4</span><span class="cl">(0,0) (0,1) (0,2)
-</span></span><span class="line"><span class="ln">5</span><span class="cl">(1,0) (1,1) (1,2)
-</span></span><span class="line"><span class="ln">6</span><span class="cl">
-</span></span><span class="line"><span class="ln">7</span><span class="cl">线性内存:
-</span></span><span class="line"><span class="ln">8</span><span class="cl">0 1 2 3 4 5
-</span></span></code></pre></div><p>它的映射关系如下。</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-plain" data-lang="plain"><span class="line"><span class="ln">1</span><span class="cl">layout(0, 0) = 0
-</span></span><span class="line"><span class="ln">2</span><span class="cl">layout(0, 1) = 1
-</span></span><span class="line"><span class="ln">3</span><span class="cl">layout(0, 2) = 2
-</span></span><span class="line"><span class="ln">4</span><span class="cl">layout(1, 0) = 3
-</span></span><span class="line"><span class="ln">5</span><span class="cl">layout(1, 1) = 4
-</span></span><span class="line"><span class="ln">6</span><span class="cl">layout(1, 2) = 5
-</span></span></code></pre></div><p>如果我们把它写成一个公式，就是：</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-C++" data-lang="C++"><span class="line"><span class="ln">1</span><span class="cl"><span class="n">offset</span> <span class="o">=</span> <span class="n">row</span> <span class="o">*</span> <span class="mi">3</span> <span class="o">+</span> <span class="n">col</span><span class="p">;</span>
-</span></span></code></pre></div><p>在CuTe里，这个“<code>row * 3 + col</code>”不会被散落在kernel的每个角落，而是被封装成<code>Layout</code>。一个Layout由<code>Shape</code>和<code>Stride</code>组成。</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-C++" data-lang="C++"><span class="line"><span class="ln">1</span><span class="cl"><span class="k">using</span> <span class="k">namespace</span> <span class="n">cute</span><span class="p">;</span>
-</span></span><span class="line"><span class="ln">2</span><span class="cl">
-</span></span><span class="line"><span class="ln">3</span><span class="cl"><span class="k">auto</span> <span class="n">layout</span> <span class="o">=</span> <span class="n">make_layout</span><span class="p">(</span><span class="n">make_shape</span><span class="p">(</span><span class="n">Int</span><span class="o">&lt;</span><span class="mi">2</span><span class="o">&gt;</span><span class="p">{},</span> <span class="n">Int</span><span class="o">&lt;</span><span class="mi">3</span><span class="o">&gt;</span><span class="p">{}),</span>
-</span></span><span class="line"><span class="ln">4</span><span class="cl">                          <span class="n">make_stride</span><span class="p">(</span><span class="n">Int</span><span class="o">&lt;</span><span class="mi">3</span><span class="o">&gt;</span><span class="p">{},</span> <span class="n">Int</span><span class="o">&lt;</span><span class="mi">1</span><span class="o">&gt;</span><span class="p">{}));</span>
-</span></span></code></pre></div><p>这里<code>Shape=(2,3)</code>表示逻辑上这是一个2行3列的对象，<code>Stride=(3,1)</code>表示第0维走一步在线性内存中跳3个元素，第1维走一步跳1个元素。所以：</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-C++" data-lang="C++"><span class="line"><span class="ln">1</span><span class="cl"><span class="n">layout</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span> <span class="o">*</span> <span class="mi">3</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="mi">1</span> <span class="o">==</span> <span class="mi">5</span>
-</span></span></code></pre></div><p>这件事看起来非常普通，但是它是CuTe世界观的起点。因为一旦Layout变成一个独立对象，我们就可以组合它、切分它、重排它、把它映射到线程上，而不是到处手写下标，或者使用冗长的表达式。Layout为索引计算提供了清晰的逻辑。</p>
-<h3 id="shape--stride">Shape &amp; Stride<a hidden class="anchor" aria-hidden="true" href="#shape--stride">#</a></h3>
-<p>CuTe在layout上做的另外一件事情就是将逻辑形状与索引解耦，即 Shape &amp; Stride。相同的数据可以被排列分割为不同形状，而保持数据在内存中的排列不变。让我么看一个例子。</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-C++" data-lang="C++"><span class="line"><span class="ln">1</span><span class="cl"><span class="k">auto</span> <span class="n">row_major</span> <span class="o">=</span> <span class="n">make_layout</span><span class="p">(</span><span class="n">make_shape</span><span class="p">(</span><span class="n">Int</span><span class="o">&lt;</span><span class="mi">2</span><span class="o">&gt;</span><span class="p">{},</span> <span class="n">Int</span><span class="o">&lt;</span><span class="mi">3</span><span class="o">&gt;</span><span class="p">{}),</span>
-</span></span><span class="line"><span class="ln">2</span><span class="cl">                             <span class="n">make_stride</span><span class="p">(</span><span class="n">Int</span><span class="o">&lt;</span><span class="mi">3</span><span class="o">&gt;</span><span class="p">{},</span> <span class="n">Int</span><span class="o">&lt;</span><span class="mi">1</span><span class="o">&gt;</span><span class="p">{}));</span>
-</span></span><span class="line"><span class="ln">3</span><span class="cl">
-</span></span><span class="line"><span class="ln">4</span><span class="cl"><span class="k">auto</span> <span class="n">col_major</span> <span class="o">=</span> <span class="n">make_layout</span><span class="p">(</span><span class="n">make_shape</span><span class="p">(</span><span class="n">Int</span><span class="o">&lt;</span><span class="mi">2</span><span class="o">&gt;</span><span class="p">{},</span> <span class="n">Int</span><span class="o">&lt;</span><span class="mi">3</span><span class="o">&gt;</span><span class="p">{}),</span>
-</span></span><span class="line"><span class="ln">5</span><span class="cl">                             <span class="n">make_stride</span><span class="p">(</span><span class="n">Int</span><span class="o">&lt;</span><span class="mi">1</span><span class="o">&gt;</span><span class="p">{},</span> <span class="n">Int</span><span class="o">&lt;</span><span class="mi">2</span><span class="o">&gt;</span><span class="p">{}));</span>
-</span></span></code></pre></div><p>同样是<code>Shape=(2,3)</code>，行主序和列主序只是Stride不同。</p>
-<p>对于不同的stride，相同的逻辑坐标会落在不同的内存地址上。</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-plain" data-lang="plain"><span class="line"><span class="ln">1</span><span class="cl">row_major(0, 1) = 1
-</span></span><span class="line"><span class="ln">2</span><span class="cl">col_major(0, 1) = 2
-</span></span></code></pre></div><p>这说明CuTe的Layout不是在描述“有一个二维数组”，而是在描述“一个逻辑二维坐标如何落到一段线性内存上”。这就是为什么CuTe可以非常自然地表达行主序、列主序、分块布局甚至是嵌套布局。</p>
-<h2 id="tensor">Tensor<a hidden class="anchor" aria-hidden="true" href="#tensor">#</a></h2>
-<p>如果说Layout是坐标到偏移的函数，那么Tensor就是把这个坐标映射到内存上。一个Tensor自己通常不拥有内存，它只是一个view。它知道底层数据从哪里开始，也知道逻辑坐标应该如何被翻译成线性偏移。</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-C++" data-lang="C++"><span class="line"><span class="ln">1</span><span class="cl"><span class="kt">float</span><span class="o">*</span> <span class="n">ptr</span> <span class="o">=</span> <span class="n">some_data</span><span class="p">[</span><span class="mi">6</span><span class="p">];</span>
-</span></span><span class="line"><span class="ln">2</span><span class="cl">
-</span></span><span class="line"><span class="ln">3</span><span class="cl"><span class="k">auto</span> <span class="n">layout</span> <span class="o">=</span> <span class="n">make_layout</span><span class="p">(</span><span class="n">make_shape</span><span class="p">(</span><span class="n">Int</span><span class="o">&lt;</span><span class="mi">2</span><span class="o">&gt;</span><span class="p">{},</span> <span class="n">Int</span><span class="o">&lt;</span><span class="mi">3</span><span class="o">&gt;</span><span class="p">{}),</span>
-</span></span><span class="line"><span class="ln">4</span><span class="cl">                          <span class="n">make_stride</span><span class="p">(</span><span class="n">Int</span><span class="o">&lt;</span><span class="mi">3</span><span class="o">&gt;</span><span class="p">{},</span> <span class="n">Int</span><span class="o">&lt;</span><span class="mi">1</span><span class="o">&gt;</span><span class="p">{}));</span>
-</span></span><span class="line"><span class="ln">5</span><span class="cl">
-</span></span><span class="line"><span class="ln">6</span><span class="cl"><span class="k">auto</span> <span class="n">tensor</span> <span class="o">=</span> <span class="n">make_tensor</span><span class="p">(</span><span class="n">make_gmem_ptr</span><span class="p">(</span><span class="n">ptr</span><span class="p">),</span> <span class="n">layout</span><span class="p">);</span>
-</span></span></code></pre></div><p>于是我们可以用逻辑坐标访问数据。</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-C++" data-lang="C++"><span class="line"><span class="ln">1</span><span class="cl"><span class="n">tensor</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">);</span>
-</span></span></code></pre></div><p>这比<code>ptr[row * lda + col]</code>多了一层抽象，但这层抽象在编译期大概率会被优化掉。更重要的是，它把“这块数据长什么样”和“这块数据在哪里”分开了。Layout提供这块数据的逻辑形状与排布信息。Pointer指定这块数据所在的内存位置(SMEM，GMEM，register,etc.)。Tensor则是Pointer + Layout，可以直接通过Tensor访问到内存。</p>
-<p>Tensor可以被分割和重新组织，可以切给CTA，之后还可以继续切给warp，然后切给thread，我们都不需要手算原始矩阵的全局偏移，CuTe可以重新组织它的起点和Layout。</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-C++" data-lang="C++"><span class="line"><span class="ln">1</span><span class="cl"><span class="k">auto</span> <span class="n">gA</span> <span class="o">=</span> <span class="n">make_tensor</span><span class="p">(</span><span class="n">make_gmem_ptr</span><span class="p">(</span><span class="n">A</span><span class="p">),</span> <span class="n">make_shape</span><span class="p">(</span><span class="n">M</span><span class="p">,</span> <span class="n">K</span><span class="p">));</span>
-</span></span><span class="line"><span class="ln">2</span><span class="cl">
-</span></span><span class="line"><span class="ln">3</span><span class="cl"><span class="c1">// 取出当前CTA负责的tile
-</span></span></span><span class="line"><span class="ln">4</span><span class="cl"><span class="c1"></span><span class="k">auto</span> <span class="n">tile_A</span> <span class="o">=</span> <span class="n">local_tile</span><span class="p">(</span><span class="n">gA</span><span class="p">,</span>
-</span></span><span class="line"><span class="ln">5</span><span class="cl">                         <span class="n">make_shape</span><span class="p">(</span><span class="n">Int</span><span class="o">&lt;</span><span class="mi">128</span><span class="o">&gt;</span><span class="p">{},</span> <span class="n">Int</span><span class="o">&lt;</span><span class="mi">64</span><span class="o">&gt;</span><span class="p">{}),</span>
-</span></span><span class="line"><span class="ln">6</span><span class="cl">                         <span class="n">make_coord</span><span class="p">(</span><span class="n">block_m</span><span class="p">,</span> <span class="n">block_k</span><span class="p">));</span>
-</span></span></code></pre></div><p>Tensor的另一层抽象是解耦了数据搬运，在手写kernel的时候，我们总是需要在使用数据之前开辟内存再搬运数据。但是Tensor通过<code>make_gmem_ptr()</code>等函数为pointer打上tag。这个抽象为cute自动寻找数据搬运的最优算法提供了可能性，并且是在使用的时候再搬运，自动管理内存的生命周期。我们将在下一节里介绍。</p>
-<h1 id="tiledcopy">TiledCopy<a hidden class="anchor" aria-hidden="true" href="#tiledcopy">#</a></h1>
-<p>理解Layout和Tensor之后，我们就可以进入第二个抽象：数据搬运。</p>
-<p>GPU上的矩阵乘法并不是直接从global memory里读两个数，然后立刻乘一下这么简单。一个典型的SM80高性能GEMM kernel中的数据搬运大概会经历如下路径。</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-plain" data-lang="plain"><span class="line"><span class="ln">1</span><span class="cl">global memory -&gt; shared memory -&gt; register -&gt; MMA -&gt; register -&gt; global memory
-</span></span></code></pre></div><p>如果手写这部分代码，通常会看到很多这样的表达式。</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-C++" data-lang="C++"><span class="line"><span class="ln">1</span><span class="cl"><span class="kt">int</span> <span class="n">lane</span> <span class="o">=</span> <span class="n">threadIdx</span><span class="p">.</span><span class="n">x</span> <span class="o">%</span> <span class="mi">32</span><span class="p">;</span>
-</span></span><span class="line"><span class="ln">2</span><span class="cl"><span class="kt">int</span> <span class="n">row</span>  <span class="o">=</span> <span class="n">lane</span> <span class="o">/</span> <span class="mi">8</span><span class="p">;</span>
-</span></span><span class="line"><span class="ln">3</span><span class="cl"><span class="kt">int</span> <span class="n">col</span>  <span class="o">=</span> <span class="n">lane</span> <span class="o">%</span> <span class="mi">8</span><span class="p">;</span>
-</span></span><span class="line"><span class="ln">4</span><span class="cl">
-</span></span><span class="line"><span class="ln">5</span><span class="cl"><span class="n">smem</span><span class="p">[</span><span class="n">row</span> <span class="o">*</span> <span class="n">smem_stride</span> <span class="o">+</span> <span class="n">col</span><span class="p">]</span> <span class="o">=</span> <span class="n">gmem</span><span class="p">[(</span><span class="n">global_row</span> <span class="o">+</span> <span class="n">row</span><span class="p">)</span> <span class="o">*</span> <span class="n">lda</span> <span class="o">+</span> <span class="n">global_col</span> <span class="o">+</span> <span class="n">col</span><span class="p">];</span>
-</span></span></code></pre></div><p>这当然能写，而且很多经典CUDA教程都是这么写的。但问题是，当tile形状、线程数量、每线程搬运元素数量、数据类型、目标架构发生变化时，这种代码会快速膨胀。</p>
-<p>CuTe用<code>TiledCopy</code>来描述一组线程如何协作完成一次搬运。它的核心思想仍然是Layout：线程也可以有Layout，数据也可以有Layout，搬运就是把线程Layout映射到数据Layout上。为了防止代码过于混乱，作者在这里省略了很多变量的声明。具体的用法会在后面的文章中详细讲解。</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-C++" data-lang="C++"><span class="line"><span class="ln">1</span><span class="cl"><span class="k">auto</span> <span class="n">tiled_copy</span> <span class="o">=</span> <span class="n">make_tiled_copy</span><span class="p">(</span><span class="n">copy_atom</span><span class="p">,</span> <span class="c1">//单次搬运使用的指令
-</span></span></span><span class="line"><span class="ln">2</span><span class="cl"><span class="c1"></span>                                  <span class="n">thr_layout</span><span class="p">,</span><span class="c1">//线程如何组织
-</span></span></span><span class="line"><span class="ln">3</span><span class="cl"><span class="c1"></span>                                  <span class="n">val_layout</span><span class="p">);</span><span class="c1">//每个线程内部搬哪些元素
-</span></span></span></code></pre></div><p>这里可以先不用纠结每个参数的具体写法，只要理解它们的语义。然后我们可以把一个Tensor按照这个<code>TiledCopy</code>切给每个线程。</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-C++" data-lang="C++"><span class="line"><span class="ln">1</span><span class="cl"><span class="c1">//按照tiled_copy描述的线程分工
-</span></span></span><span class="line"><span class="ln">2</span><span class="cl"><span class="c1"></span><span class="k">auto</span> <span class="n">thr_copy</span> <span class="o">=</span> <span class="n">tiled_copy</span><span class="p">.</span><span class="n">get_thread_slice</span><span class="p">(</span><span class="n">threadIdx</span><span class="p">.</span><span class="n">x</span><span class="p">);</span>
-</span></span><span class="line"><span class="ln">3</span><span class="cl">
-</span></span><span class="line"><span class="ln">4</span><span class="cl"><span class="k">auto</span> <span class="n">src</span> <span class="o">=</span> <span class="n">thr_copy</span><span class="p">.</span><span class="n">partition_S</span><span class="p">(</span><span class="n">gmem_tensor</span><span class="p">);</span>
-</span></span><span class="line"><span class="ln">5</span><span class="cl"><span class="k">auto</span> <span class="n">dst</span> <span class="o">=</span> <span class="n">thr_copy</span><span class="p">.</span><span class="n">partition_D</span><span class="p">(</span><span class="n">smem_tensor</span><span class="p">);</span>
-</span></span><span class="line"><span class="ln">6</span><span class="cl"><span class="c1">//从src tensor搬运到dst tensor
-</span></span></span><span class="line"><span class="ln">7</span><span class="cl"><span class="c1"></span><span class="n">copy</span><span class="p">(</span><span class="n">tiled_copy</span><span class="p">,</span> <span class="n">src</span><span class="p">,</span> <span class="n">dst</span><span class="p">);</span>
-</span></span></code></pre></div><p>也就是说，我们不再直接写“第几个线程搬第几个元素”，而是先描述线程和数据的布局关系，再让CuTe帮我们展开成具体的每线程访问。当然，CuTe不是魔法棒。写出<code>TiledCopy</code>并不代表访存一定高效。它只是把访存模式变成了一个可组合、可检查、可替换的对象。真正的性能仍然取决于你选择的tile形状、线程布局、向量化宽度和目标硬件特性。</p>
-<h1 id="tiledmma">TiledMMA<a hidden class="anchor" aria-hidden="true" href="#tiledmma">#</a></h1>
-<p>第三个抽象是计算，也就是<code>TiledMMA</code>。</p>
-<p>在现代NVIDIA GPU上，高性能GEMM通常不会使用普通的逐元素FMA，而是使用Tensor Core提供的MMA指令。比如在某些架构上，一个MMA指令可以完成一个小矩阵块的乘加。但是硬件MMA指令并不是一个简单的函数调用。它有固定的数据类型、固定的矩阵形状、固定的寄存器分片方式和固定的线程协作方式。手写时我们需要关心：</p>
-<ol>
-<li>一个warp内哪些lane持有A片段？</li>
-<li>哪些lane持有B片段？</li>
-<li>累加结果C分布在哪些寄存器里？</li>
-<li>多个MMA atom如何拼成更大的CTA tile？</li>
-</ol>
-<p>CuTe把最小硬件MMA指令抽象成<code>MMA_Atom</code>，再把多个atom按照线程和数值布局组合成<code>TiledMMA</code>。</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-C++" data-lang="C++"><span class="line"><span class="ln">1</span><span class="cl"><span class="k">using</span> <span class="n">MmaAtom</span> <span class="o">=</span> <span class="n">MMA_Atom</span><span class="o">&lt;</span><span class="n">SM80_16x8x16_F32F16F16F32_TN</span><span class="o">&gt;</span><span class="p">;</span>
-</span></span><span class="line"><span class="ln">2</span><span class="cl">
-</span></span><span class="line"><span class="ln">3</span><span class="cl"><span class="k">auto</span> <span class="n">tiled_mma</span> <span class="o">=</span> <span class="n">make_tiled_mma</span><span class="p">(</span><span class="n">MmaAtom</span><span class="p">{},</span>
-</span></span><span class="line"><span class="ln">4</span><span class="cl">                                <span class="n">Layout</span><span class="o">&lt;</span><span class="n">Shape</span><span class="o">&lt;</span><span class="n">_2</span><span class="p">,</span> <span class="n">_2</span><span class="p">,</span> <span class="n">_1</span><span class="o">&gt;&gt;</span><span class="p">{});</span>
-</span></span></code></pre></div><p>这段代码大概表达的是：底层使用SM80架构上的某个计算 <code>16x8x16</code>tile的MMA指令，然后把这些atom平铺成更大的计算结构。</p>
-<p>实际写kernel时，我们通常会从<code>TiledMMA</code>中取出当前线程负责的寄存器片段。</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-C++" data-lang="C++"><span class="line"><span class="ln">1</span><span class="cl"><span class="k">auto</span> <span class="n">thr_mma</span> <span class="o">=</span> <span class="n">tiled_mma</span><span class="p">.</span><span class="n">get_thread_slice</span><span class="p">(</span><span class="n">threadIdx</span><span class="p">.</span><span class="n">x</span><span class="p">);</span>
-</span></span><span class="line"><span class="ln">2</span><span class="cl">
-</span></span><span class="line"><span class="ln">3</span><span class="cl"><span class="k">auto</span> <span class="n">tCrA</span> <span class="o">=</span> <span class="n">thr_mma</span><span class="p">.</span><span class="n">partition_fragment_A</span><span class="p">(</span><span class="n">sA</span><span class="p">);</span>
-</span></span><span class="line"><span class="ln">4</span><span class="cl"><span class="k">auto</span> <span class="n">tCrB</span> <span class="o">=</span> <span class="n">thr_mma</span><span class="p">.</span><span class="n">partition_fragment_B</span><span class="p">(</span><span class="n">sB</span><span class="p">);</span>
-</span></span><span class="line"><span class="ln">5</span><span class="cl"><span class="k">auto</span> <span class="n">tCrC</span> <span class="o">=</span> <span class="n">thr_mma</span><span class="p">.</span><span class="n">partition_fragment_C</span><span class="p">(</span><span class="n">c_shape</span><span class="p">);</span>
-</span></span><span class="line"><span class="ln">6</span><span class="cl">
-</span></span><span class="line"><span class="ln">7</span><span class="cl"><span class="n">gemm</span><span class="p">(</span><span class="n">tiled_mma</span><span class="p">,</span> <span class="n">tCrA</span><span class="p">,</span> <span class="n">tCrB</span><span class="p">,</span> <span class="n">tCrC</span><span class="p">);</span>
-</span></span></code></pre></div><p>这段代码和<code>TiledCopy</code>很像。我们不是手写每个lane拿哪些寄存器，而是先描述MMA的组织方式，再让CuTe根据这个组织方式切分Tensor和寄存器片段。</p>
-<p>讲到这里，我们就拥有了CuTe中组合出GEMM的所有积木，CuTe中的GEMM kernel大概是如下这种结构。</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-C++" data-lang="C++"><span class="line"><span class="ln"> 1</span><span class="cl"><span class="c1">// 1. 用Layout/Tensor描述global memory中的A/B/C
-</span></span></span><span class="line"><span class="ln"> 2</span><span class="cl"><span class="c1"></span><span class="k">auto</span> <span class="n">gA</span> <span class="o">=</span> <span class="n">make_tensor</span><span class="p">(</span><span class="n">make_gmem_ptr</span><span class="p">(</span><span class="n">A</span><span class="p">),</span> <span class="p">...);</span>
-</span></span><span class="line"><span class="ln"> 3</span><span class="cl"><span class="k">auto</span> <span class="n">gB</span> <span class="o">=</span> <span class="n">make_tensor</span><span class="p">(</span><span class="n">make_gmem_ptr</span><span class="p">(</span><span class="n">B</span><span class="p">),</span> <span class="p">...);</span>
-</span></span><span class="line"><span class="ln"> 4</span><span class="cl"><span class="k">auto</span> <span class="n">gC</span> <span class="o">=</span> <span class="n">make_tensor</span><span class="p">(</span><span class="n">make_gmem_ptr</span><span class="p">(</span><span class="n">C</span><span class="p">),</span> <span class="p">...);</span>
-</span></span><span class="line"><span class="ln"> 5</span><span class="cl">
-</span></span><span class="line"><span class="ln"> 6</span><span class="cl"><span class="c1">// 2. 切出当前CTA负责的tile
-</span></span></span><span class="line"><span class="ln"> 7</span><span class="cl"><span class="c1"></span><span class="k">auto</span> <span class="n">tile_A</span> <span class="o">=</span> <span class="n">local_tile</span><span class="p">(</span><span class="n">gA</span><span class="p">,</span> <span class="p">...);</span>
-</span></span><span class="line"><span class="ln"> 8</span><span class="cl"><span class="k">auto</span> <span class="n">tile_B</span> <span class="o">=</span> <span class="n">local_tile</span><span class="p">(</span><span class="n">gB</span><span class="p">,</span> <span class="p">...);</span>
-</span></span><span class="line"><span class="ln"> 9</span><span class="cl"><span class="k">auto</span> <span class="n">tile_C</span> <span class="o">=</span> <span class="n">local_tile</span><span class="p">(</span><span class="n">gC</span><span class="p">,</span> <span class="p">...);</span>
-</span></span><span class="line"><span class="ln">10</span><span class="cl">
-</span></span><span class="line"><span class="ln">11</span><span class="cl"><span class="c1">// 3. 用TiledCopy把global memory搬到shared memory
-</span></span></span><span class="line"><span class="ln">12</span><span class="cl"><span class="c1"></span><span class="n">copy</span><span class="p">(</span><span class="n">tiled_copy_g2s</span><span class="p">,</span> <span class="n">tile_A</span><span class="p">,</span> <span class="n">smem_A</span><span class="p">);</span>
-</span></span><span class="line"><span class="ln">13</span><span class="cl"><span class="n">copy</span><span class="p">(</span><span class="n">tiled_copy_g2s</span><span class="p">,</span> <span class="n">tile_B</span><span class="p">,</span> <span class="n">smem_B</span><span class="p">);</span>
-</span></span><span class="line"><span class="ln">14</span><span class="cl">
-</span></span><span class="line"><span class="ln">15</span><span class="cl"><span class="c1">// 4. 用TiledMMA在register中计算
-</span></span></span><span class="line"><span class="ln">16</span><span class="cl"><span class="c1"></span><span class="n">gemm</span><span class="p">(</span><span class="n">tiled_mma</span><span class="p">,</span> <span class="n">smem_A</span><span class="p">,</span> <span class="n">smem_B</span><span class="p">,</span> <span class="n">accum</span><span class="p">);</span>
-</span></span><span class="line"><span class="ln">17</span><span class="cl">
-</span></span><span class="line"><span class="ln">18</span><span class="cl"><span class="c1">// 5. 把结果写回global memory
-</span></span></span><span class="line"><span class="ln">19</span><span class="cl"><span class="c1"></span><span class="n">copy</span><span class="p">(</span><span class="n">tiled_copy_r2g</span><span class="p">,</span> <span class="n">accum</span><span class="p">,</span> <span class="n">tile_C</span><span class="p">);</span>
-</span></span></code></pre></div><p>这个框架看起来没有比手写CUDA简单，但是它的优势在于每个部分都变成了语义清晰的对象。我们可以换Layout，可以换Copy Atom，可以换MMA Atom，可以换tile shape，而不是在一堆整数下标中做考古。我们可以很简单地实验不同tile shape对性能的影响，而不用更改很多数值计算的逻辑。同时这样写出来的代码可读性极高，省去了阅读手写CUDA中无规则运算的困难。</p>
-<h1 id="cute的编程思想">CuTe的编程思想<a hidden class="anchor" aria-hidden="true" href="#cute的编程思想">#</a></h1>
-<p>到这里我们可以总结一下CuTe的编程思想。CuTe表面上是一个C++模板库，实际上它强迫我们用一种更结构化的方式思考CUDA kernel。</p>
-<h1 id="学习建议">学习建议<a hidden class="anchor" aria-hidden="true" href="#学习建议">#</a></h1>
-<p>CuTe的学习曲线非常陡。它难的地方不是单个概念，而是多个概念叠在一起之后，类型系统会把你带到一个非常抽象的地方。博主会按如下顺序来组织整个教程。</p>
-<ol>
-<li>Layout</li>
-<li>layout algebra</li>
-<li>Tensor</li>
-<li>SM80 <code>TiledMMA</code>和<code>TiledCopy</code>。</li>
-<li>SM80 Dense HGEMM WalkThrough</li>
-<li>SM90 GMMA and TMA</li>
-<li>SM100 tcgen05 and TMEM</li>
-<li>SM100 Dense fp8 GEMM WalkThrough</li>
-<li>SM90 Fused Multi-head Attention</li>
-<li>SM100 Multi-Latent Attention</li>
-<li>SM100 Deepseek Sparse Attention</li>
-</ol>
-<h1 id="写在最后">写在最后<a hidden class="anchor" aria-hidden="true" href="#写在最后">#</a></h1>
-<p>CuTe的本质是一套面向GPU高性能计算的编译期抽象。它把过去手写CUDA kernel中最容易混乱的部分，也就是索引、布局、切分、搬运和硬件MMA映射，统一放进了类型系统和模板系统里。</p>
-<p>这带来的好处非常明显：代码可以组合，抽象可以优化，很多错误可以在编译期暴露，同一套逻辑也更容易适配不同tile shape和硬件指令。但代价同样明显：代码更抽象，类型更复杂，报错更难看，学习门槛也更高。不过学习CuTe仍然非常promising，CuTe可以说是现代算子开发皇冠上的明珠，基本所有基模厂都用CuTe来写sota算子(DeepGemm, KDA, etc.)，其能提供的粒度控制，自由度和性能不是其他任何一种语言能够比拟的。</p>
-<h1 id="最后的最后">最后的最后<a hidden class="anchor" aria-hidden="true" href="#最后的最后">#</a></h1>
-<p>有的读者可能会有些疑惑，使用CuTe可以彻底消灭运行时计算索引的开销吗？这其实是一个美丽的误会。我们必须直面硬件的物理现实：threadIdx.x 是一个纯粹的运行时变量（只有当 GPU 核函数在硬件核心上跑起来、具体的线程被调度时，它才知道自己是谁）。既然 threadIdx.x 是动态的，那么它衍生出来的 lane, row, col 也必然只能在运行时由 GPU 的算术逻辑单元（CUDA core）现场计算。任何黑魔法都无法在编译期未卜先知。CuTe真正消灭的是Layout的编译期解算内存几何拓扑和防止更复杂的非二的幂次映射发生优化退化。但是CUDA core是可以与Tensor Core 并行计算的，这就是为什么cublas等高度优化的线性代数库仍然能几乎达到计算卡标称的吞吐。</p>
-<p>简单来说，CuTe消灭了基本上所有在编译期已知的数值计算。但是CuTe最大价值在于消灭程序员的心智开销，或者说增加代码的可读性。使用CuTe不一定能写出来性能最好的代码（当然，据作者经验，经常是比raw CUDA性能好很多），但是一定能写出来可读性很好的代码。</p>
-<h1 id="最后的最后的最后">最后的最后的最后<a hidden class="anchor" aria-hidden="true" href="#最后的最后的最后">#</a></h1>
-<p>有的读者还可能会疑惑，CUTLASS和CuTe到底是什么关系呢，听起来好像我用CuTe也能组装出超高性能的GEMM，为什么还需要CUTLASS呢？简单的说，CuTe像一套高性能的赛车配件，但是你要亲手设计组装。CUTLASS像一个赛车工厂，用CuTe提供的高性能配件，自动地组装出高性能的赛车。回到计算上来，CuTe 是一个专注于“张量描述与硬件映射”的底层库。而 CUTLASS 是建立在 CuTe 之上、开箱即用的高性能矩阵乘法框架。CUTLASS会处理复杂的流水线与异步控制，边缘处理与对齐等一个实际的高性能的GEMM的kernel要考虑的所有事情。如果你要写一个规整的，传统的gemm-like (batched-gemm，grouped-gemm，etc.) kernel，那么CUTLASS将是你的不二之选。但是如果是实现Flash Attention这种访存模式和gemm不同的kernel，CuTe将是最强而有力的工具。</p>
-
-
-  </div>
-
-  <footer class="post-footer">
-    <ul class="post-tags">
-      <li><a href="http://localhost:1313/tags/cute/">CuTe</a></li>
-    </ul>
-  </footer>
-</article>
-    </main>
-    
-<footer class="footer">
-        <span>&copy; 2026 <a href="http://localhost:1313/">鲤鱼爱的神秘小屋</a></span> · 
-
-    
-    
-    <span>
-        Powered by
-        <a href="https://gohugo.io/?utm_source=papermod" rel="noopener" target="_blank">Hugo</a> &
-        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
-    </span>
-</footer>
-<a href="#top" id="top-link" class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey="g">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up">
-        <polyline points="17 11 12 6 7 11"></polyline>
-        <polyline points="17 18 12 13 7 18"></polyline>
-    </svg>
-</a>
-
-<script>
-    let menu = document.getElementById('menu');
-    if (menu) {
-        
-        const scrollPosition = localStorage.getItem("menu-scroll-position");
-        if (scrollPosition) {
-            menu.scrollLeft = parseInt(scrollPosition, 10);
-        }
-        
-        menu.onscroll = function () {
-            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
-        }
-    }
-
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener("click", function (e) {
-            e.preventDefault();
-            var id = this.getAttribute("href").substr(1);
-            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
-                    behavior: "smooth"
-                });
-            } else {
-                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
-            }
-            if (id === "top") {
-                history.replaceState(null, null, " ");
-            } else {
-                history.pushState(null, null, `#${id}`);
-            }
-        });
-    });
-
-</script>
-<script>
-    var toplink = document.getElementById("top-link");
-    window.onscroll = function () {
-        const scrollThreshold = window.innerHeight;
-        if (document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold) {
-            toplink.classList.remove("hidden");
-        } else {
-            toplink.classList.add("hidden");
-        }
-    };
-
-</script>
-<script>
-    document.getElementById("theme-toggle").addEventListener("click", () => {
-        const html = document.querySelector("html");
-        if (html.dataset.theme === "dark") {
-            html.dataset.theme = 'light';
-            localStorage.setItem("pref-theme", 'light');
-        } else {
-            html.dataset.theme = 'dark';
-            localStorage.setItem("pref-theme", 'dark');
-        }
-    })
-
-</script>
-</body>
-
-</html>
+<!doctype html><html lang=zh dir=auto data-theme=light><head><meta charset=utf-8><meta http-equiv=X-UA-Compatible content="IE=edge"><meta name=viewport content="width=device-width,initial-scale=1,shrink-to-fit=no"><meta name=robots content="index, follow"><title>CuTe学习0-CuTe简介 | 鲤鱼爱的神秘小屋</title>
+<meta name=keywords content="CuTe"><meta name=description content="简单介绍CuTe抽象"><meta name=author content="liyuu1ove_"><link rel=canonical href=https://liyuu1ove.github.io/technical-blog/cute-starter-0/><link crossorigin=anonymous href=/assets/css/stylesheet.7f4a0b4bd8adefea2d8acdf9bcbadf0c42953f91b6cc04e5f46ac9858979100f.css integrity="sha256-f0oLS9it7+otis35vLrfDEKVP5G2zATl9GrJhYl5EA8=" rel="preload stylesheet" as=style><link rel=icon href=https://liyuu1ove.github.io/favicon.ico><link rel=icon type=image/png sizes=16x16 href=https://liyuu1ove.github.io/favicon-16x16.png><link rel=icon type=image/png sizes=32x32 href=https://liyuu1ove.github.io/favicon-32x32.png><link rel=apple-touch-icon href=https://liyuu1ove.github.io/apple-touch-icon.png><link rel=mask-icon href=https://liyuu1ove.github.io/safari-pinned-tab.svg><meta name=theme-color content="#2e2e33"><meta name=msapplication-TileColor content="#2e2e33"><link rel=alternate hreflang=zh href=https://liyuu1ove.github.io/technical-blog/cute-starter-0/><noscript><style>#theme-toggle,.top-link{display:none}</style></noscript><script>localStorage.getItem("pref-theme")==="dark"&&(document.querySelector("html").dataset.theme="dark")</script><script>(function(){var n=new URLSearchParams(window.location.search),e=n.get("theme"),t=n.get("export");(e==="dark"||e==="light")&&(document.documentElement.dataset.theme=e,localStorage.setItem("pref-theme",e)),t&&(document.documentElement.dataset.export=t,document.body&&document.body.classList.add("export-"+t))})()</script><style>body,.post-content,.catalog-page,.academic-home,.about-block,.news-list,.compact-section,.publication-body,.search-page,.searchbox-page input,.nav-search input{font-family:-apple-system,BlinkMacSystemFont,segoe ui,Roboto,Oxygen,Ubuntu,Cantarell,open sans,helvetica neue,pingfang sc,hiragino sans gb,microsoft yahei,noto sans cjk sc,noto sans sc,wenquanyi micro hei,sans-serif}code,pre,.catalog-date,.academic-section h2 span{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,liberation mono,dejavu sans mono,sarasa mono sc,noto sans mono cjk sc,monospace}</style><meta property="og:url" content="https://liyuu1ove.github.io/technical-blog/cute-starter-0/"><meta property="og:site_name" content="鲤鱼爱的神秘小屋"><meta property="og:title" content="CuTe学习0-CuTe简介"><meta property="og:description" content="简单介绍CuTe抽象"><meta property="og:locale" content="zh_cn"><meta property="og:type" content="article"><meta property="article:section" content="technical-blog"><meta property="article:published_time" content="2026-05-28T16:29:15+08:00"><meta property="article:modified_time" content="2026-05-28T16:29:15+08:00"><meta property="article:tag" content="CuTe"><meta name=twitter:card content="summary"><meta name=twitter:title content="CuTe学习0-CuTe简介"><meta name=twitter:description content="简单介绍CuTe抽象"><script type=application/ld+json>{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"技术博客","item":"https://liyuu1ove.github.io/technical-blog/"},{"@type":"ListItem","position":2,"name":"CuTe学习0-CuTe简介","item":"https://liyuu1ove.github.io/technical-blog/cute-starter-0/"}]}</script><script type=application/ld+json>{"@context":"https://schema.org","@type":"BlogPosting","headline":"CuTe学习0-CuTe简介","name":"CuTe学习0-CuTe简介","description":"简单介绍CuTe抽象","keywords":["CuTe"],"articleBody":"CuTe CuTe（CUDA Templates）是NVIDIA从CUTLASS 3.0版本开始推出的一个C++模板库。和传统意义上的矩阵库不同，CuTe并不是简单地提供一个gemm()接口，然后让用户快乐地把A、B、C丢进去等结果。它更像是一套用于描述GPU程序的元语言。我们用它描述数据如何排布，线程如何访问数据，数据如何在不同内存层级之间流动，最后如何映射到硬件矩阵乘法指令。\n如果说CUDA C++给了我们操控GPU庞大数量运算单元的能力，那么CuTe试图回答的是另一个问题：如何把一个高性能kernel里那些重复、复杂、容易写错的索引和搬运逻辑，抽象成可以组合、可以检查、可以在编译期优化掉的组件。\n博主认为，CuTe主要作用在如下三个方面，本文将按此顺序介绍CuTe的抽象。\n提供数据从内存排布到逻辑索引的映射原语 提供数据在各内存层级之间的搬运原语 提供数据做矩阵乘法的计算原语 本文对CuTe中的概念均浅尝辄止，目的是提供一个总览，而不是具体的深度到某个函数的用法。具体的用法和逻辑会在后面的文章中进一步介绍。\nWHY CuTe? 在学习CuTe之前，我们先看一下一个简单的GEMM kernel。\n1// C = A * B 2for (int m = 0; m \u003c M; ++m) { 3 for (int n = 0; n \u003c N; ++n) { 4 float acc = 0.0f; 5 for (int k = 0; k \u003c K; ++k) { 6 acc += A[m * K + k] * B[k * N + n]; 7 } 8 C[m * N + n] = acc; 9 } 10} 从数学角度看，这段代码已经可以正确完成矩阵运算了。但是从GPU性能角度看，这段代码几乎什么都没说清楚。\nA[m * K + k] 是行主序还是列主序？有没有padding？ 一个CTA算C矩阵的哪一块？一个warp算哪一块？一个thread算哪几个元素？ 全局内存读取是否合并访存？shared memory中是否会出现bank conflict？ 数据从global memory到shared memory，再到register，该由哪些线程搬？每个线程搬几个元素？ 最后的乘加是普通FMA，还是Tensor Core上的MMA指令？ 手写CUDA kernel时，这些问题通常会变成一大堆threadIdx.x、blockIdx.x、魔法数字、位运算和手算偏移。它们看起来很硬核，实际也确实很硬核，但是也很脆弱。改一个tile size，可能十几个地方都要跟着改；换一个数据布局，可能整个kernel的索引逻辑都得重写；想从SIMT FMA换成Tensor Core MMA，则又要重新组织线程和寄存器片段。\n1// instead of raw cuda... 2int offset = (blockIdx.x * 128 + threadIdx.x / 4) * lda + (threadIdx.x % 4) * 8; 3 4// We can use CuTe! 5auto layout1 = make_layout(make_shape(_2{}, _4{}), make_stride(_1{}, _2{})); 6int offset = layout1(make_coord(1, 3)); CuTe要解决的核心问题，就是把这些索引和搬运从手写整数表达式中抽出来，用类型系统和模板元编程来描述。这就是CuTe和普通工具库最大的区别。CuTe并不只是帮你少写几行代码，它希望你把索引计算分解为逻辑形状和内存排布的组合。然后这些组合在编译期被实例化，最终生成没有抽象开销的CUDA代码。\nLayout \u0026 Tensor CuTe中最基础，也是最重要的抽象是Layout和Tensor。他们描述了数据的逻辑布局和数据映射，是张量操作的最底层逻辑。\nLayout Layout描述的是从逻辑坐标到线性偏移的映射。更直白一点，Layout就是一个函数，输入逻辑坐标，输出物理地址偏移\n1offset = layout(coord); 以一个二维行主序矩阵为例\n1matrix shape = (2, 3) 2 3逻辑坐标: 4(0,0) (0,1) (0,2) 5(1,0) (1,1) (1,2) 6 7线性内存: 80 1 2 3 4 5 它的映射关系如下。\n1layout(0, 0) = 0 2layout(0, 1) = 1 3layout(0, 2) = 2 4layout(1, 0) = 3 5layout(1, 1) = 4 6layout(1, 2) = 5 如果我们把它写成一个公式，就是：\n1offset = row * 3 + col; 在CuTe里，这个“row * 3 + col”不会被散落在kernel的每个角落，而是被封装成Layout。一个Layout由Shape和Stride组成。\n1using namespace cute; 2 3auto layout = make_layout(make_shape(Int\u003c2\u003e{}, Int\u003c3\u003e{}), 4 make_stride(Int\u003c3\u003e{}, Int\u003c1\u003e{})); 这里Shape=(2,3)表示逻辑上这是一个2行3列的对象，Stride=(3,1)表示第0维走一步在线性内存中跳3个元素，第1维走一步跳1个元素。所以：\n1layout(1, 2) == 1 * 3 + 2 * 1 == 5 这件事看起来非常普通，但是它是CuTe世界观的起点。因为一旦Layout变成一个独立对象，我们就可以组合它、切分它、重排它、把它映射到线程上，而不是到处手写下标，或者使用冗长的表达式。Layout为索引计算提供了清晰的逻辑。\nShape \u0026 Stride CuTe在layout上做的另外一件事情就是将逻辑形状与索引解耦，即 Shape \u0026 Stride。相同的数据可以被排列分割为不同形状，而保持数据在内存中的排列不变。让我么看一个例子。\n1auto row_major = make_layout(make_shape(Int\u003c2\u003e{}, Int\u003c3\u003e{}), 2 make_stride(Int\u003c3\u003e{}, Int\u003c1\u003e{})); 3 4auto col_major = make_layout(make_shape(Int\u003c2\u003e{}, Int\u003c3\u003e{}), 5 make_stride(Int\u003c1\u003e{}, Int\u003c2\u003e{})); 同样是Shape=(2,3)，行主序和列主序只是Stride不同。\n对于不同的stride，相同的逻辑坐标会落在不同的内存地址上。\n1row_major(0, 1) = 1 2col_major(0, 1) = 2 这说明CuTe的Layout不是在描述“有一个二维数组”，而是在描述“一个逻辑二维坐标如何落到一段线性内存上”。这就是为什么CuTe可以非常自然地表达行主序、列主序、分块布局甚至是嵌套布局。\nTensor 如果说Layout是坐标到偏移的函数，那么Tensor就是把这个坐标映射到内存上。一个Tensor自己通常不拥有内存，它只是一个view。它知道底层数据从哪里开始，也知道逻辑坐标应该如何被翻译成线性偏移。\n1float* ptr = some_data[6]; 2 3auto layout = make_layout(make_shape(Int\u003c2\u003e{}, Int\u003c3\u003e{}), 4 make_stride(Int\u003c3\u003e{}, Int\u003c1\u003e{})); 5 6auto tensor = make_tensor(make_gmem_ptr(ptr), layout); 于是我们可以用逻辑坐标访问数据。\n1tensor(1, 2); 这比ptr[row * lda + col]多了一层抽象，但这层抽象在编译期大概率会被优化掉。更重要的是，它把“这块数据长什么样”和“这块数据在哪里”分开了。Layout提供这块数据的逻辑形状与排布信息。Pointer指定这块数据所在的内存位置(SMEM，GMEM，register,etc.)。Tensor则是Pointer + Layout，可以直接通过Tensor访问到内存。\nTensor可以被分割和重新组织，可以切给CTA，之后还可以继续切给warp，然后切给thread，我们都不需要手算原始矩阵的全局偏移，CuTe可以重新组织它的起点和Layout。\n1auto gA = make_tensor(make_gmem_ptr(A), make_shape(M, K)); 2 3// 取出当前CTA负责的tile 4auto tile_A = local_tile(gA, 5 make_shape(Int\u003c128\u003e{}, Int\u003c64\u003e{}), 6 make_coord(block_m, block_k)); Tensor的另一层抽象是解耦了数据搬运，在手写kernel的时候，我们总是需要在使用数据之前开辟内存再搬运数据。但是Tensor通过make_gmem_ptr()等函数为pointer打上tag。这个抽象为cute自动寻找数据搬运的最优算法提供了可能性，并且是在使用的时候再搬运，自动管理内存的生命周期。我们将在下一节里介绍。\nTiledCopy 理解Layout和Tensor之后，我们就可以进入第二个抽象：数据搬运。\nGPU上的矩阵乘法并不是直接从global memory里读两个数，然后立刻乘一下这么简单。一个典型的SM80高性能GEMM kernel中的数据搬运大概会经历如下路径。\n1global memory -\u003e shared memory -\u003e register -\u003e MMA -\u003e register -\u003e global memory 如果手写这部分代码，通常会看到很多这样的表达式。\n1int lane = threadIdx.x % 32; 2int row = lane / 8; 3int col = lane % 8; 4 5smem[row * smem_stride + col] = gmem[(global_row + row) * lda + global_col + col]; 这当然能写，而且很多经典CUDA教程都是这么写的。但问题是，当tile形状、线程数量、每线程搬运元素数量、数据类型、目标架构发生变化时，这种代码会快速膨胀。\nCuTe用TiledCopy来描述一组线程如何协作完成一次搬运。它的核心思想仍然是Layout：线程也可以有Layout，数据也可以有Layout，搬运就是把线程Layout映射到数据Layout上。为了防止代码过于混乱，作者在这里省略了很多变量的声明。具体的用法会在后面的文章中详细讲解。\n1auto tiled_copy = make_tiled_copy(copy_atom, //单次搬运使用的指令 2 thr_layout,//线程如何组织 3 val_layout);//每个线程内部搬哪些元素 这里可以先不用纠结每个参数的具体写法，只要理解它们的语义。然后我们可以把一个Tensor按照这个TiledCopy切给每个线程。\n1//按照tiled_copy描述的线程分工 2auto thr_copy = tiled_copy.get_thread_slice(threadIdx.x); 3 4auto src = thr_copy.partition_S(gmem_tensor); 5auto dst = thr_copy.partition_D(smem_tensor); 6//从src tensor搬运到dst tensor 7copy(tiled_copy, src, dst); 也就是说，我们不再直接写“第几个线程搬第几个元素”，而是先描述线程和数据的布局关系，再让CuTe帮我们展开成具体的每线程访问。当然，CuTe不是魔法棒。写出TiledCopy并不代表访存一定高效。它只是把访存模式变成了一个可组合、可检查、可替换的对象。真正的性能仍然取决于你选择的tile形状、线程布局、向量化宽度和目标硬件特性。\nTiledMMA 第三个抽象是计算，也就是TiledMMA。\n在现代NVIDIA GPU上，高性能GEMM通常不会使用普通的逐元素FMA，而是使用Tensor Core提供的MMA指令。比如在某些架构上，一个MMA指令可以完成一个小矩阵块的乘加。但是硬件MMA指令并不是一个简单的函数调用。它有固定的数据类型、固定的矩阵形状、固定的寄存器分片方式和固定的线程协作方式。手写时我们需要关心：\n一个warp内哪些lane持有A片段？ 哪些lane持有B片段？ 累加结果C分布在哪些寄存器里？ 多个MMA atom如何拼成更大的CTA tile？ CuTe把最小硬件MMA指令抽象成MMA_Atom，再把多个atom按照线程和数值布局组合成TiledMMA。\n1using MmaAtom = MMA_Atom\u003cSM80_16x8x16_F32F16F16F32_TN\u003e; 2 3auto tiled_mma = make_tiled_mma(MmaAtom{}, 4 Layout\u003cShape\u003c_2, _2, _1\u003e\u003e{}); 这段代码大概表达的是：底层使用SM80架构上的某个计算 16x8x16tile的MMA指令，然后把这些atom平铺成更大的计算结构。\n实际写kernel时，我们通常会从TiledMMA中取出当前线程负责的寄存器片段。\n1auto thr_mma = tiled_mma.get_thread_slice(threadIdx.x); 2 3auto tCrA = thr_mma.partition_fragment_A(sA); 4auto tCrB = thr_mma.partition_fragment_B(sB); 5auto tCrC = thr_mma.partition_fragment_C(c_shape); 6 7gemm(tiled_mma, tCrA, tCrB, tCrC); 这段代码和TiledCopy很像。我们不是手写每个lane拿哪些寄存器，而是先描述MMA的组织方式，再让CuTe根据这个组织方式切分Tensor和寄存器片段。\n讲到这里，我们就拥有了CuTe中组合出GEMM的所有积木，CuTe中的GEMM kernel大概是如下这种结构。\n1// 1. 用Layout/Tensor描述global memory中的A/B/C 2auto gA = make_tensor(make_gmem_ptr(A), ...); 3auto gB = make_tensor(make_gmem_ptr(B), ...); 4auto gC = make_tensor(make_gmem_ptr(C), ...); 5 6// 2. 切出当前CTA负责的tile 7auto tile_A = local_tile(gA, ...); 8auto tile_B = local_tile(gB, ...); 9auto tile_C = local_tile(gC, ...); 10 11// 3. 用TiledCopy把global memory搬到shared memory 12copy(tiled_copy_g2s, tile_A, smem_A); 13copy(tiled_copy_g2s, tile_B, smem_B); 14 15// 4. 用TiledMMA在register中计算 16gemm(tiled_mma, smem_A, smem_B, accum); 17 18// 5. 把结果写回global memory 19copy(tiled_copy_r2g, accum, tile_C); 这个框架看起来没有比手写CUDA简单，但是它的优势在于每个部分都变成了语义清晰的对象。我们可以换Layout，可以换Copy Atom，可以换MMA Atom，可以换tile shape，而不是在一堆整数下标中做考古。我们可以很简单地实验不同tile shape对性能的影响，而不用更改很多数值计算的逻辑。同时这样写出来的代码可读性极高，省去了阅读手写CUDA中无规则运算的困难。\nCuTe的编程思想 到这里我们可以总结一下CuTe的编程思想。CuTe表面上是一个C++模板库，实际上它强迫我们用一种更结构化的方式思考CUDA kernel。\n学习建议 CuTe的学习曲线非常陡。它难的地方不是单个概念，而是多个概念叠在一起之后，类型系统会把你带到一个非常抽象的地方。博主会按如下顺序来组织整个教程。\nLayout layout algebra Tensor SM80 TiledMMA和TiledCopy。 SM80 Dense HGEMM WalkThrough SM90 GMMA and TMA SM100 tcgen05 and TMEM SM100 Dense fp8 GEMM WalkThrough SM90 Fused Multi-head Attention SM100 Multi-Latent Attention SM100 Deepseek Sparse Attention 写在最后 CuTe的本质是一套面向GPU高性能计算的编译期抽象。它把过去手写CUDA kernel中最容易混乱的部分，也就是索引、布局、切分、搬运和硬件MMA映射，统一放进了类型系统和模板系统里。\n这带来的好处非常明显：代码可以组合，抽象可以优化，很多错误可以在编译期暴露，同一套逻辑也更容易适配不同tile shape和硬件指令。但代价同样明显：代码更抽象，类型更复杂，报错更难看，学习门槛也更高。不过学习CuTe仍然非常promising，CuTe可以说是现代算子开发皇冠上的明珠，基本所有基模厂都用CuTe来写sota算子(DeepGemm, KDA, etc.)，其能提供的粒度控制，自由度和性能不是其他任何一种语言能够比拟的。\n最后的最后 有的读者可能会有些疑惑，使用CuTe可以彻底消灭运行时计算索引的开销吗？这其实是一个美丽的误会。我们必须直面硬件的物理现实：threadIdx.x 是一个纯粹的运行时变量（只有当 GPU 核函数在硬件核心上跑起来、具体的线程被调度时，它才知道自己是谁）。既然 threadIdx.x 是动态的，那么它衍生出来的 lane, row, col 也必然只能在运行时由 GPU 的算术逻辑单元（CUDA core）现场计算。任何黑魔法都无法在编译期未卜先知。CuTe真正消灭的是Layout的编译期解算内存几何拓扑和防止更复杂的非二的幂次映射发生优化退化。但是CUDA core是可以与Tensor Core 并行计算的，这就是为什么cublas等高度优化的线性代数库仍然能几乎达到计算卡标称的吞吐。\n简单来说，CuTe消灭了基本上所有在编译期已知的数值计算。但是CuTe最大价值在于消灭程序员的心智开销，或者说增加代码的可读性。使用CuTe不一定能写出来性能最好的代码（当然，据作者经验，经常是比raw CUDA性能好很多），但是一定能写出来可读性很好的代码。\n最后的最后的最后 有的读者还可能会疑惑，CUTLASS和CuTe到底是什么关系呢，听起来好像我用CuTe也能组装出超高性能的GEMM，为什么还需要CUTLASS呢？简单的说，CuTe像一套高性能的赛车配件，但是你要亲手设计组装。CUTLASS像一个赛车工厂，用CuTe提供的高性能配件，自动地组装出高性能的赛车。回到计算上来，CuTe 是一个专注于“张量描述与硬件映射”的底层库。而 CUTLASS 是建立在 CuTe 之上、开箱即用的高性能矩阵乘法框架。CUTLASS会处理复杂的流水线与异步控制，边缘处理与对齐等一个实际的高性能的GEMM的kernel要考虑的所有事情。如果你要写一个规整的，传统的gemm-like (batched-gemm，grouped-gemm，etc.) kernel，那么CUTLASS将是你的不二之选。但是如果是实现Flash Attention这种访存模式和gemm不同的kernel，CuTe将是最强而有力的工具。\n","wordCount":"617","inLanguage":"zh","datePublished":"2026-05-28T16:29:15+08:00","dateModified":"2026-05-28T16:29:15+08:00","author":{"@type":"Person","name":"liyuu1ove_"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://liyuu1ove.github.io/technical-blog/cute-starter-0/"},"publisher":{"@type":"Organization","name":"鲤鱼爱的神秘小屋","logo":{"@type":"ImageObject","url":"https://liyuu1ove.github.io/favicon.ico"}}}</script></head><body id=top><header class=header><nav class=header-nav><div class=logo><a href=/ accesskey=h title="鲤鱼爱的神秘小屋 (Alt + H)">鲤鱼爱的神秘小屋</a><div class=logo-switches><button id=theme-toggle class=theme-toggle accesskey=t title="(Alt + T)" aria-label="Toggle theme">
+<svg class="moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+<svg class="sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+</button>
+<span class=nav-sep>|</span><ul class=lang-menu><li><a href=/en/ title=English aria-label=English>English</a></li></ul></div></div><ul id=menu class=menu><li><a href=/ title=主页><span>主页</span></a></li><li><a href=/about/ title=关于我><span>关于我</span></a></li><li><a href=/publications/ title=发表><span>发表</span></a></li><li><a href=/technical-blog/ title=技术博客><span>技术博客</span></a></li><li><a href=/essays/ title=科研之外><span>科研之外</span></a></li></ul><form class=nav-search action=/search/ method=get role=search><label class=nav-search-label for=nav-search-input>搜索</label>
+<input id=nav-search-input name=q type=search autocomplete=off placeholder=搜索文章>
+<button class=nav-search-button type=submit aria-label=打开搜索><svg viewBox="0 0 24 24" fill="none" stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.65" y2="16.65"/></svg></button></form></nav></header><main class=main><article class=post-single><header class=post-header><h1 class="post-title entry-hint-parent">CuTe学习0-CuTe简介</h1><div class=post-description>简单介绍CuTe抽象</div><div class=post-meta><span title='2026-05-28 16:29:15 +0800 CST'>2026年5月28日</span>&nbsp;·&nbsp;<span>阅读此文大概需要38分钟</span>&nbsp;·&nbsp;<span>liyuu1ove_</span></div></header><div class="post-content md-content"><h1 id=cute>CuTe<a hidden class=anchor aria-hidden=true href=#cute>#</a></h1><p>CuTe（CUDA Templates）是NVIDIA从CUTLASS 3.0版本开始推出的一个C++模板库。和传统意义上的矩阵库不同，CuTe并不是简单地提供一个<code>gemm()</code>接口，然后让用户快乐地把A、B、C丢进去等结果。它更像是一套用于描述GPU程序的元语言。我们用它描述数据如何排布，线程如何访问数据，数据如何在不同内存层级之间流动，最后如何映射到硬件矩阵乘法指令。</p><p>如果说CUDA C++给了我们操控GPU庞大数量运算单元的能力，那么CuTe试图回答的是另一个问题：如何把一个高性能kernel里那些重复、复杂、容易写错的索引和搬运逻辑，抽象成可以组合、可以检查、可以在编译期优化掉的组件。</p><p>博主认为，CuTe主要作用在如下三个方面，本文将按此顺序介绍CuTe的抽象。</p><ul><li>提供数据从内存排布到逻辑索引的映射原语</li><li>提供数据在各内存层级之间的搬运原语</li><li>提供数据做矩阵乘法的计算原语</li></ul><p>本文对CuTe中的概念均浅尝辄止，目的是提供一个总览，而不是具体的深度到某个函数的用法。具体的用法和逻辑会在后面的文章中进一步介绍。</p><h1 id=why-cute>WHY CuTe?<a hidden class=anchor aria-hidden=true href=#why-cute>#</a></h1><p>在学习CuTe之前，我们先看一下一个简单的GEMM kernel。</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-C++ data-lang=C++><span class=line><span class=ln> 1</span><span class=cl><span class=c1>// C = A * B
+</span></span></span><span class=line><span class=ln> 2</span><span class=cl><span class=c1></span><span class=k>for</span> <span class=p>(</span><span class=kt>int</span> <span class=n>m</span> <span class=o>=</span> <span class=mi>0</span><span class=p>;</span> <span class=n>m</span> <span class=o>&lt;</span> <span class=n>M</span><span class=p>;</span> <span class=o>++</span><span class=n>m</span><span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=ln> 3</span><span class=cl>    <span class=k>for</span> <span class=p>(</span><span class=kt>int</span> <span class=n>n</span> <span class=o>=</span> <span class=mi>0</span><span class=p>;</span> <span class=n>n</span> <span class=o>&lt;</span> <span class=n>N</span><span class=p>;</span> <span class=o>++</span><span class=n>n</span><span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=ln> 4</span><span class=cl>        <span class=kt>float</span> <span class=n>acc</span> <span class=o>=</span> <span class=mf>0.0f</span><span class=p>;</span>
+</span></span><span class=line><span class=ln> 5</span><span class=cl>        <span class=k>for</span> <span class=p>(</span><span class=kt>int</span> <span class=n>k</span> <span class=o>=</span> <span class=mi>0</span><span class=p>;</span> <span class=n>k</span> <span class=o>&lt;</span> <span class=n>K</span><span class=p>;</span> <span class=o>++</span><span class=n>k</span><span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=ln> 6</span><span class=cl>            <span class=n>acc</span> <span class=o>+=</span> <span class=n>A</span><span class=p>[</span><span class=n>m</span> <span class=o>*</span> <span class=n>K</span> <span class=o>+</span> <span class=n>k</span><span class=p>]</span> <span class=o>*</span> <span class=n>B</span><span class=p>[</span><span class=n>k</span> <span class=o>*</span> <span class=n>N</span> <span class=o>+</span> <span class=n>n</span><span class=p>];</span>
+</span></span><span class=line><span class=ln> 7</span><span class=cl>        <span class=p>}</span>
+</span></span><span class=line><span class=ln> 8</span><span class=cl>        <span class=n>C</span><span class=p>[</span><span class=n>m</span> <span class=o>*</span> <span class=n>N</span> <span class=o>+</span> <span class=n>n</span><span class=p>]</span> <span class=o>=</span> <span class=n>acc</span><span class=p>;</span>
+</span></span><span class=line><span class=ln> 9</span><span class=cl>    <span class=p>}</span>
+</span></span><span class=line><span class=ln>10</span><span class=cl><span class=p>}</span>
+</span></span></code></pre></div><p>从数学角度看，这段代码已经可以正确完成矩阵运算了。但是从GPU性能角度看，这段代码几乎什么都没说清楚。</p><ol><li><code>A[m * K + k]</code> 是行主序还是列主序？有没有padding？</li><li>一个CTA算C矩阵的哪一块？一个warp算哪一块？一个thread算哪几个元素？</li><li>全局内存读取是否合并访存？shared memory中是否会出现bank conflict？</li><li>数据从global memory到shared memory，再到register，该由哪些线程搬？每个线程搬几个元素？</li><li>最后的乘加是普通FMA，还是Tensor Core上的MMA指令？</li></ol><p>手写CUDA kernel时，这些问题通常会变成一大堆<code>threadIdx.x</code>、<code>blockIdx.x</code>、魔法数字、位运算和手算偏移。它们看起来很硬核，实际也确实很硬核，但是也很脆弱。改一个tile size，可能十几个地方都要跟着改；换一个数据布局，可能整个kernel的索引逻辑都得重写；想从SIMT FMA换成Tensor Core MMA，则又要重新组织线程和寄存器片段。</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-C++ data-lang=C++><span class=line><span class=ln>1</span><span class=cl><span class=c1>// instead of raw cuda... 
+</span></span></span><span class=line><span class=ln>2</span><span class=cl><span class=c1></span><span class=kt>int</span> <span class=n>offset</span> <span class=o>=</span> <span class=p>(</span><span class=n>blockIdx</span><span class=p>.</span><span class=n>x</span> <span class=o>*</span> <span class=mi>128</span> <span class=o>+</span> <span class=n>threadIdx</span><span class=p>.</span><span class=n>x</span> <span class=o>/</span> <span class=mi>4</span><span class=p>)</span> <span class=o>*</span> <span class=n>lda</span> <span class=o>+</span> <span class=p>(</span><span class=n>threadIdx</span><span class=p>.</span><span class=n>x</span> <span class=o>%</span> <span class=mi>4</span><span class=p>)</span> <span class=o>*</span> <span class=mi>8</span><span class=p>;</span>
+</span></span><span class=line><span class=ln>3</span><span class=cl>
+</span></span><span class=line><span class=ln>4</span><span class=cl><span class=c1>// We can use CuTe!
+</span></span></span><span class=line><span class=ln>5</span><span class=cl><span class=c1></span><span class=k>auto</span> <span class=n>layout1</span> <span class=o>=</span> <span class=n>make_layout</span><span class=p>(</span><span class=n>make_shape</span><span class=p>(</span><span class=n>_2</span><span class=p>{},</span> <span class=n>_4</span><span class=p>{}),</span> <span class=n>make_stride</span><span class=p>(</span><span class=n>_1</span><span class=p>{},</span> <span class=n>_2</span><span class=p>{}));</span>
+</span></span><span class=line><span class=ln>6</span><span class=cl><span class=kt>int</span> <span class=n>offset</span> <span class=o>=</span> <span class=n>layout1</span><span class=p>(</span><span class=n>make_coord</span><span class=p>(</span><span class=mi>1</span><span class=p>,</span> <span class=mi>3</span><span class=p>));</span>
+</span></span></code></pre></div><p>CuTe要解决的核心问题，就是把这些索引和搬运从手写整数表达式中抽出来，用类型系统和模板元编程来描述。这就是CuTe和普通工具库最大的区别。CuTe并不只是帮你少写几行代码，它希望你把索引计算分解为逻辑形状和内存排布的组合。然后这些组合在编译期被实例化，最终生成没有抽象开销的CUDA代码。</p><h1 id=layout--tensor>Layout & Tensor<a hidden class=anchor aria-hidden=true href=#layout--tensor>#</a></h1><p>CuTe中最基础，也是最重要的抽象是<code>Layout</code>和<code>Tensor</code>。他们描述了数据的逻辑布局和数据映射，是张量操作的最底层逻辑。</p><h2 id=layout>Layout<a hidden class=anchor aria-hidden=true href=#layout>#</a></h2><p><code>Layout</code>描述的是从逻辑坐标到线性偏移的映射。更直白一点，Layout就是一个函数，输入逻辑坐标，输出物理地址偏移</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-C++ data-lang=C++><span class=line><span class=ln>1</span><span class=cl><span class=n>offset</span> <span class=o>=</span> <span class=n>layout</span><span class=p>(</span><span class=n>coord</span><span class=p>);</span>
+</span></span></code></pre></div><p>以一个二维行主序矩阵为例</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-plain data-lang=plain><span class=line><span class=ln>1</span><span class=cl>matrix shape = (2, 3)
+</span></span><span class=line><span class=ln>2</span><span class=cl>
+</span></span><span class=line><span class=ln>3</span><span class=cl>逻辑坐标:
+</span></span><span class=line><span class=ln>4</span><span class=cl>(0,0) (0,1) (0,2)
+</span></span><span class=line><span class=ln>5</span><span class=cl>(1,0) (1,1) (1,2)
+</span></span><span class=line><span class=ln>6</span><span class=cl>
+</span></span><span class=line><span class=ln>7</span><span class=cl>线性内存:
+</span></span><span class=line><span class=ln>8</span><span class=cl>0 1 2 3 4 5
+</span></span></code></pre></div><p>它的映射关系如下。</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-plain data-lang=plain><span class=line><span class=ln>1</span><span class=cl>layout(0, 0) = 0
+</span></span><span class=line><span class=ln>2</span><span class=cl>layout(0, 1) = 1
+</span></span><span class=line><span class=ln>3</span><span class=cl>layout(0, 2) = 2
+</span></span><span class=line><span class=ln>4</span><span class=cl>layout(1, 0) = 3
+</span></span><span class=line><span class=ln>5</span><span class=cl>layout(1, 1) = 4
+</span></span><span class=line><span class=ln>6</span><span class=cl>layout(1, 2) = 5
+</span></span></code></pre></div><p>如果我们把它写成一个公式，就是：</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-C++ data-lang=C++><span class=line><span class=ln>1</span><span class=cl><span class=n>offset</span> <span class=o>=</span> <span class=n>row</span> <span class=o>*</span> <span class=mi>3</span> <span class=o>+</span> <span class=n>col</span><span class=p>;</span>
+</span></span></code></pre></div><p>在CuTe里，这个“<code>row * 3 + col</code>”不会被散落在kernel的每个角落，而是被封装成<code>Layout</code>。一个Layout由<code>Shape</code>和<code>Stride</code>组成。</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-C++ data-lang=C++><span class=line><span class=ln>1</span><span class=cl><span class=k>using</span> <span class=k>namespace</span> <span class=n>cute</span><span class=p>;</span>
+</span></span><span class=line><span class=ln>2</span><span class=cl>
+</span></span><span class=line><span class=ln>3</span><span class=cl><span class=k>auto</span> <span class=n>layout</span> <span class=o>=</span> <span class=n>make_layout</span><span class=p>(</span><span class=n>make_shape</span><span class=p>(</span><span class=n>Int</span><span class=o>&lt;</span><span class=mi>2</span><span class=o>&gt;</span><span class=p>{},</span> <span class=n>Int</span><span class=o>&lt;</span><span class=mi>3</span><span class=o>&gt;</span><span class=p>{}),</span>
+</span></span><span class=line><span class=ln>4</span><span class=cl>                          <span class=n>make_stride</span><span class=p>(</span><span class=n>Int</span><span class=o>&lt;</span><span class=mi>3</span><span class=o>&gt;</span><span class=p>{},</span> <span class=n>Int</span><span class=o>&lt;</span><span class=mi>1</span><span class=o>&gt;</span><span class=p>{}));</span>
+</span></span></code></pre></div><p>这里<code>Shape=(2,3)</code>表示逻辑上这是一个2行3列的对象，<code>Stride=(3,1)</code>表示第0维走一步在线性内存中跳3个元素，第1维走一步跳1个元素。所以：</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-C++ data-lang=C++><span class=line><span class=ln>1</span><span class=cl><span class=n>layout</span><span class=p>(</span><span class=mi>1</span><span class=p>,</span> <span class=mi>2</span><span class=p>)</span> <span class=o>==</span> <span class=mi>1</span> <span class=o>*</span> <span class=mi>3</span> <span class=o>+</span> <span class=mi>2</span> <span class=o>*</span> <span class=mi>1</span> <span class=o>==</span> <span class=mi>5</span>
+</span></span></code></pre></div><p>这件事看起来非常普通，但是它是CuTe世界观的起点。因为一旦Layout变成一个独立对象，我们就可以组合它、切分它、重排它、把它映射到线程上，而不是到处手写下标，或者使用冗长的表达式。Layout为索引计算提供了清晰的逻辑。</p><h3 id=shape--stride>Shape & Stride<a hidden class=anchor aria-hidden=true href=#shape--stride>#</a></h3><p>CuTe在layout上做的另外一件事情就是将逻辑形状与索引解耦，即 Shape & Stride。相同的数据可以被排列分割为不同形状，而保持数据在内存中的排列不变。让我么看一个例子。</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-C++ data-lang=C++><span class=line><span class=ln>1</span><span class=cl><span class=k>auto</span> <span class=n>row_major</span> <span class=o>=</span> <span class=n>make_layout</span><span class=p>(</span><span class=n>make_shape</span><span class=p>(</span><span class=n>Int</span><span class=o>&lt;</span><span class=mi>2</span><span class=o>&gt;</span><span class=p>{},</span> <span class=n>Int</span><span class=o>&lt;</span><span class=mi>3</span><span class=o>&gt;</span><span class=p>{}),</span>
+</span></span><span class=line><span class=ln>2</span><span class=cl>                             <span class=n>make_stride</span><span class=p>(</span><span class=n>Int</span><span class=o>&lt;</span><span class=mi>3</span><span class=o>&gt;</span><span class=p>{},</span> <span class=n>Int</span><span class=o>&lt;</span><span class=mi>1</span><span class=o>&gt;</span><span class=p>{}));</span>
+</span></span><span class=line><span class=ln>3</span><span class=cl>
+</span></span><span class=line><span class=ln>4</span><span class=cl><span class=k>auto</span> <span class=n>col_major</span> <span class=o>=</span> <span class=n>make_layout</span><span class=p>(</span><span class=n>make_shape</span><span class=p>(</span><span class=n>Int</span><span class=o>&lt;</span><span class=mi>2</span><span class=o>&gt;</span><span class=p>{},</span> <span class=n>Int</span><span class=o>&lt;</span><span class=mi>3</span><span class=o>&gt;</span><span class=p>{}),</span>
+</span></span><span class=line><span class=ln>5</span><span class=cl>                             <span class=n>make_stride</span><span class=p>(</span><span class=n>Int</span><span class=o>&lt;</span><span class=mi>1</span><span class=o>&gt;</span><span class=p>{},</span> <span class=n>Int</span><span class=o>&lt;</span><span class=mi>2</span><span class=o>&gt;</span><span class=p>{}));</span>
+</span></span></code></pre></div><p>同样是<code>Shape=(2,3)</code>，行主序和列主序只是Stride不同。</p><p>对于不同的stride，相同的逻辑坐标会落在不同的内存地址上。</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-plain data-lang=plain><span class=line><span class=ln>1</span><span class=cl>row_major(0, 1) = 1
+</span></span><span class=line><span class=ln>2</span><span class=cl>col_major(0, 1) = 2
+</span></span></code></pre></div><p>这说明CuTe的Layout不是在描述“有一个二维数组”，而是在描述“一个逻辑二维坐标如何落到一段线性内存上”。这就是为什么CuTe可以非常自然地表达行主序、列主序、分块布局甚至是嵌套布局。</p><h2 id=tensor>Tensor<a hidden class=anchor aria-hidden=true href=#tensor>#</a></h2><p>如果说Layout是坐标到偏移的函数，那么Tensor就是把这个坐标映射到内存上。一个Tensor自己通常不拥有内存，它只是一个view。它知道底层数据从哪里开始，也知道逻辑坐标应该如何被翻译成线性偏移。</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-C++ data-lang=C++><span class=line><span class=ln>1</span><span class=cl><span class=kt>float</span><span class=o>*</span> <span class=n>ptr</span> <span class=o>=</span> <span class=n>some_data</span><span class=p>[</span><span class=mi>6</span><span class=p>];</span>
+</span></span><span class=line><span class=ln>2</span><span class=cl>
+</span></span><span class=line><span class=ln>3</span><span class=cl><span class=k>auto</span> <span class=n>layout</span> <span class=o>=</span> <span class=n>make_layout</span><span class=p>(</span><span class=n>make_shape</span><span class=p>(</span><span class=n>Int</span><span class=o>&lt;</span><span class=mi>2</span><span class=o>&gt;</span><span class=p>{},</span> <span class=n>Int</span><span class=o>&lt;</span><span class=mi>3</span><span class=o>&gt;</span><span class=p>{}),</span>
+</span></span><span class=line><span class=ln>4</span><span class=cl>                          <span class=n>make_stride</span><span class=p>(</span><span class=n>Int</span><span class=o>&lt;</span><span class=mi>3</span><span class=o>&gt;</span><span class=p>{},</span> <span class=n>Int</span><span class=o>&lt;</span><span class=mi>1</span><span class=o>&gt;</span><span class=p>{}));</span>
+</span></span><span class=line><span class=ln>5</span><span class=cl>
+</span></span><span class=line><span class=ln>6</span><span class=cl><span class=k>auto</span> <span class=n>tensor</span> <span class=o>=</span> <span class=n>make_tensor</span><span class=p>(</span><span class=n>make_gmem_ptr</span><span class=p>(</span><span class=n>ptr</span><span class=p>),</span> <span class=n>layout</span><span class=p>);</span>
+</span></span></code></pre></div><p>于是我们可以用逻辑坐标访问数据。</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-C++ data-lang=C++><span class=line><span class=ln>1</span><span class=cl><span class=n>tensor</span><span class=p>(</span><span class=mi>1</span><span class=p>,</span> <span class=mi>2</span><span class=p>);</span>
+</span></span></code></pre></div><p>这比<code>ptr[row * lda + col]</code>多了一层抽象，但这层抽象在编译期大概率会被优化掉。更重要的是，它把“这块数据长什么样”和“这块数据在哪里”分开了。Layout提供这块数据的逻辑形状与排布信息。Pointer指定这块数据所在的内存位置(SMEM，GMEM，register,etc.)。Tensor则是Pointer + Layout，可以直接通过Tensor访问到内存。</p><p>Tensor可以被分割和重新组织，可以切给CTA，之后还可以继续切给warp，然后切给thread，我们都不需要手算原始矩阵的全局偏移，CuTe可以重新组织它的起点和Layout。</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-C++ data-lang=C++><span class=line><span class=ln>1</span><span class=cl><span class=k>auto</span> <span class=n>gA</span> <span class=o>=</span> <span class=n>make_tensor</span><span class=p>(</span><span class=n>make_gmem_ptr</span><span class=p>(</span><span class=n>A</span><span class=p>),</span> <span class=n>make_shape</span><span class=p>(</span><span class=n>M</span><span class=p>,</span> <span class=n>K</span><span class=p>));</span>
+</span></span><span class=line><span class=ln>2</span><span class=cl>
+</span></span><span class=line><span class=ln>3</span><span class=cl><span class=c1>// 取出当前CTA负责的tile
+</span></span></span><span class=line><span class=ln>4</span><span class=cl><span class=c1></span><span class=k>auto</span> <span class=n>tile_A</span> <span class=o>=</span> <span class=n>local_tile</span><span class=p>(</span><span class=n>gA</span><span class=p>,</span>
+</span></span><span class=line><span class=ln>5</span><span class=cl>                         <span class=n>make_shape</span><span class=p>(</span><span class=n>Int</span><span class=o>&lt;</span><span class=mi>128</span><span class=o>&gt;</span><span class=p>{},</span> <span class=n>Int</span><span class=o>&lt;</span><span class=mi>64</span><span class=o>&gt;</span><span class=p>{}),</span>
+</span></span><span class=line><span class=ln>6</span><span class=cl>                         <span class=n>make_coord</span><span class=p>(</span><span class=n>block_m</span><span class=p>,</span> <span class=n>block_k</span><span class=p>));</span>
+</span></span></code></pre></div><p>Tensor的另一层抽象是解耦了数据搬运，在手写kernel的时候，我们总是需要在使用数据之前开辟内存再搬运数据。但是Tensor通过<code>make_gmem_ptr()</code>等函数为pointer打上tag。这个抽象为cute自动寻找数据搬运的最优算法提供了可能性，并且是在使用的时候再搬运，自动管理内存的生命周期。我们将在下一节里介绍。</p><h1 id=tiledcopy>TiledCopy<a hidden class=anchor aria-hidden=true href=#tiledcopy>#</a></h1><p>理解Layout和Tensor之后，我们就可以进入第二个抽象：数据搬运。</p><p>GPU上的矩阵乘法并不是直接从global memory里读两个数，然后立刻乘一下这么简单。一个典型的SM80高性能GEMM kernel中的数据搬运大概会经历如下路径。</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-plain data-lang=plain><span class=line><span class=ln>1</span><span class=cl>global memory -&gt; shared memory -&gt; register -&gt; MMA -&gt; register -&gt; global memory
+</span></span></code></pre></div><p>如果手写这部分代码，通常会看到很多这样的表达式。</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-C++ data-lang=C++><span class=line><span class=ln>1</span><span class=cl><span class=kt>int</span> <span class=n>lane</span> <span class=o>=</span> <span class=n>threadIdx</span><span class=p>.</span><span class=n>x</span> <span class=o>%</span> <span class=mi>32</span><span class=p>;</span>
+</span></span><span class=line><span class=ln>2</span><span class=cl><span class=kt>int</span> <span class=n>row</span>  <span class=o>=</span> <span class=n>lane</span> <span class=o>/</span> <span class=mi>8</span><span class=p>;</span>
+</span></span><span class=line><span class=ln>3</span><span class=cl><span class=kt>int</span> <span class=n>col</span>  <span class=o>=</span> <span class=n>lane</span> <span class=o>%</span> <span class=mi>8</span><span class=p>;</span>
+</span></span><span class=line><span class=ln>4</span><span class=cl>
+</span></span><span class=line><span class=ln>5</span><span class=cl><span class=n>smem</span><span class=p>[</span><span class=n>row</span> <span class=o>*</span> <span class=n>smem_stride</span> <span class=o>+</span> <span class=n>col</span><span class=p>]</span> <span class=o>=</span> <span class=n>gmem</span><span class=p>[(</span><span class=n>global_row</span> <span class=o>+</span> <span class=n>row</span><span class=p>)</span> <span class=o>*</span> <span class=n>lda</span> <span class=o>+</span> <span class=n>global_col</span> <span class=o>+</span> <span class=n>col</span><span class=p>];</span>
+</span></span></code></pre></div><p>这当然能写，而且很多经典CUDA教程都是这么写的。但问题是，当tile形状、线程数量、每线程搬运元素数量、数据类型、目标架构发生变化时，这种代码会快速膨胀。</p><p>CuTe用<code>TiledCopy</code>来描述一组线程如何协作完成一次搬运。它的核心思想仍然是Layout：线程也可以有Layout，数据也可以有Layout，搬运就是把线程Layout映射到数据Layout上。为了防止代码过于混乱，作者在这里省略了很多变量的声明。具体的用法会在后面的文章中详细讲解。</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-C++ data-lang=C++><span class=line><span class=ln>1</span><span class=cl><span class=k>auto</span> <span class=n>tiled_copy</span> <span class=o>=</span> <span class=n>make_tiled_copy</span><span class=p>(</span><span class=n>copy_atom</span><span class=p>,</span> <span class=c1>//单次搬运使用的指令
+</span></span></span><span class=line><span class=ln>2</span><span class=cl><span class=c1></span>                                  <span class=n>thr_layout</span><span class=p>,</span><span class=c1>//线程如何组织
+</span></span></span><span class=line><span class=ln>3</span><span class=cl><span class=c1></span>                                  <span class=n>val_layout</span><span class=p>);</span><span class=c1>//每个线程内部搬哪些元素
+</span></span></span></code></pre></div><p>这里可以先不用纠结每个参数的具体写法，只要理解它们的语义。然后我们可以把一个Tensor按照这个<code>TiledCopy</code>切给每个线程。</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-C++ data-lang=C++><span class=line><span class=ln>1</span><span class=cl><span class=c1>//按照tiled_copy描述的线程分工
+</span></span></span><span class=line><span class=ln>2</span><span class=cl><span class=c1></span><span class=k>auto</span> <span class=n>thr_copy</span> <span class=o>=</span> <span class=n>tiled_copy</span><span class=p>.</span><span class=n>get_thread_slice</span><span class=p>(</span><span class=n>threadIdx</span><span class=p>.</span><span class=n>x</span><span class=p>);</span>
+</span></span><span class=line><span class=ln>3</span><span class=cl>
+</span></span><span class=line><span class=ln>4</span><span class=cl><span class=k>auto</span> <span class=n>src</span> <span class=o>=</span> <span class=n>thr_copy</span><span class=p>.</span><span class=n>partition_S</span><span class=p>(</span><span class=n>gmem_tensor</span><span class=p>);</span>
+</span></span><span class=line><span class=ln>5</span><span class=cl><span class=k>auto</span> <span class=n>dst</span> <span class=o>=</span> <span class=n>thr_copy</span><span class=p>.</span><span class=n>partition_D</span><span class=p>(</span><span class=n>smem_tensor</span><span class=p>);</span>
+</span></span><span class=line><span class=ln>6</span><span class=cl><span class=c1>//从src tensor搬运到dst tensor
+</span></span></span><span class=line><span class=ln>7</span><span class=cl><span class=c1></span><span class=n>copy</span><span class=p>(</span><span class=n>tiled_copy</span><span class=p>,</span> <span class=n>src</span><span class=p>,</span> <span class=n>dst</span><span class=p>);</span>
+</span></span></code></pre></div><p>也就是说，我们不再直接写“第几个线程搬第几个元素”，而是先描述线程和数据的布局关系，再让CuTe帮我们展开成具体的每线程访问。当然，CuTe不是魔法棒。写出<code>TiledCopy</code>并不代表访存一定高效。它只是把访存模式变成了一个可组合、可检查、可替换的对象。真正的性能仍然取决于你选择的tile形状、线程布局、向量化宽度和目标硬件特性。</p><h1 id=tiledmma>TiledMMA<a hidden class=anchor aria-hidden=true href=#tiledmma>#</a></h1><p>第三个抽象是计算，也就是<code>TiledMMA</code>。</p><p>在现代NVIDIA GPU上，高性能GEMM通常不会使用普通的逐元素FMA，而是使用Tensor Core提供的MMA指令。比如在某些架构上，一个MMA指令可以完成一个小矩阵块的乘加。但是硬件MMA指令并不是一个简单的函数调用。它有固定的数据类型、固定的矩阵形状、固定的寄存器分片方式和固定的线程协作方式。手写时我们需要关心：</p><ol><li>一个warp内哪些lane持有A片段？</li><li>哪些lane持有B片段？</li><li>累加结果C分布在哪些寄存器里？</li><li>多个MMA atom如何拼成更大的CTA tile？</li></ol><p>CuTe把最小硬件MMA指令抽象成<code>MMA_Atom</code>，再把多个atom按照线程和数值布局组合成<code>TiledMMA</code>。</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-C++ data-lang=C++><span class=line><span class=ln>1</span><span class=cl><span class=k>using</span> <span class=n>MmaAtom</span> <span class=o>=</span> <span class=n>MMA_Atom</span><span class=o>&lt;</span><span class=n>SM80_16x8x16_F32F16F16F32_TN</span><span class=o>&gt;</span><span class=p>;</span>
+</span></span><span class=line><span class=ln>2</span><span class=cl>
+</span></span><span class=line><span class=ln>3</span><span class=cl><span class=k>auto</span> <span class=n>tiled_mma</span> <span class=o>=</span> <span class=n>make_tiled_mma</span><span class=p>(</span><span class=n>MmaAtom</span><span class=p>{},</span>
+</span></span><span class=line><span class=ln>4</span><span class=cl>                                <span class=n>Layout</span><span class=o>&lt;</span><span class=n>Shape</span><span class=o>&lt;</span><span class=n>_2</span><span class=p>,</span> <span class=n>_2</span><span class=p>,</span> <span class=n>_1</span><span class=o>&gt;&gt;</span><span class=p>{});</span>
+</span></span></code></pre></div><p>这段代码大概表达的是：底层使用SM80架构上的某个计算 <code>16x8x16</code>tile的MMA指令，然后把这些atom平铺成更大的计算结构。</p><p>实际写kernel时，我们通常会从<code>TiledMMA</code>中取出当前线程负责的寄存器片段。</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-C++ data-lang=C++><span class=line><span class=ln>1</span><span class=cl><span class=k>auto</span> <span class=n>thr_mma</span> <span class=o>=</span> <span class=n>tiled_mma</span><span class=p>.</span><span class=n>get_thread_slice</span><span class=p>(</span><span class=n>threadIdx</span><span class=p>.</span><span class=n>x</span><span class=p>);</span>
+</span></span><span class=line><span class=ln>2</span><span class=cl>
+</span></span><span class=line><span class=ln>3</span><span class=cl><span class=k>auto</span> <span class=n>tCrA</span> <span class=o>=</span> <span class=n>thr_mma</span><span class=p>.</span><span class=n>partition_fragment_A</span><span class=p>(</span><span class=n>sA</span><span class=p>);</span>
+</span></span><span class=line><span class=ln>4</span><span class=cl><span class=k>auto</span> <span class=n>tCrB</span> <span class=o>=</span> <span class=n>thr_mma</span><span class=p>.</span><span class=n>partition_fragment_B</span><span class=p>(</span><span class=n>sB</span><span class=p>);</span>
+</span></span><span class=line><span class=ln>5</span><span class=cl><span class=k>auto</span> <span class=n>tCrC</span> <span class=o>=</span> <span class=n>thr_mma</span><span class=p>.</span><span class=n>partition_fragment_C</span><span class=p>(</span><span class=n>c_shape</span><span class=p>);</span>
+</span></span><span class=line><span class=ln>6</span><span class=cl>
+</span></span><span class=line><span class=ln>7</span><span class=cl><span class=n>gemm</span><span class=p>(</span><span class=n>tiled_mma</span><span class=p>,</span> <span class=n>tCrA</span><span class=p>,</span> <span class=n>tCrB</span><span class=p>,</span> <span class=n>tCrC</span><span class=p>);</span>
+</span></span></code></pre></div><p>这段代码和<code>TiledCopy</code>很像。我们不是手写每个lane拿哪些寄存器，而是先描述MMA的组织方式，再让CuTe根据这个组织方式切分Tensor和寄存器片段。</p><p>讲到这里，我们就拥有了CuTe中组合出GEMM的所有积木，CuTe中的GEMM kernel大概是如下这种结构。</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-C++ data-lang=C++><span class=line><span class=ln> 1</span><span class=cl><span class=c1>// 1. 用Layout/Tensor描述global memory中的A/B/C
+</span></span></span><span class=line><span class=ln> 2</span><span class=cl><span class=c1></span><span class=k>auto</span> <span class=n>gA</span> <span class=o>=</span> <span class=n>make_tensor</span><span class=p>(</span><span class=n>make_gmem_ptr</span><span class=p>(</span><span class=n>A</span><span class=p>),</span> <span class=p>...);</span>
+</span></span><span class=line><span class=ln> 3</span><span class=cl><span class=k>auto</span> <span class=n>gB</span> <span class=o>=</span> <span class=n>make_tensor</span><span class=p>(</span><span class=n>make_gmem_ptr</span><span class=p>(</span><span class=n>B</span><span class=p>),</span> <span class=p>...);</span>
+</span></span><span class=line><span class=ln> 4</span><span class=cl><span class=k>auto</span> <span class=n>gC</span> <span class=o>=</span> <span class=n>make_tensor</span><span class=p>(</span><span class=n>make_gmem_ptr</span><span class=p>(</span><span class=n>C</span><span class=p>),</span> <span class=p>...);</span>
+</span></span><span class=line><span class=ln> 5</span><span class=cl>
+</span></span><span class=line><span class=ln> 6</span><span class=cl><span class=c1>// 2. 切出当前CTA负责的tile
+</span></span></span><span class=line><span class=ln> 7</span><span class=cl><span class=c1></span><span class=k>auto</span> <span class=n>tile_A</span> <span class=o>=</span> <span class=n>local_tile</span><span class=p>(</span><span class=n>gA</span><span class=p>,</span> <span class=p>...);</span>
+</span></span><span class=line><span class=ln> 8</span><span class=cl><span class=k>auto</span> <span class=n>tile_B</span> <span class=o>=</span> <span class=n>local_tile</span><span class=p>(</span><span class=n>gB</span><span class=p>,</span> <span class=p>...);</span>
+</span></span><span class=line><span class=ln> 9</span><span class=cl><span class=k>auto</span> <span class=n>tile_C</span> <span class=o>=</span> <span class=n>local_tile</span><span class=p>(</span><span class=n>gC</span><span class=p>,</span> <span class=p>...);</span>
+</span></span><span class=line><span class=ln>10</span><span class=cl>
+</span></span><span class=line><span class=ln>11</span><span class=cl><span class=c1>// 3. 用TiledCopy把global memory搬到shared memory
+</span></span></span><span class=line><span class=ln>12</span><span class=cl><span class=c1></span><span class=n>copy</span><span class=p>(</span><span class=n>tiled_copy_g2s</span><span class=p>,</span> <span class=n>tile_A</span><span class=p>,</span> <span class=n>smem_A</span><span class=p>);</span>
+</span></span><span class=line><span class=ln>13</span><span class=cl><span class=n>copy</span><span class=p>(</span><span class=n>tiled_copy_g2s</span><span class=p>,</span> <span class=n>tile_B</span><span class=p>,</span> <span class=n>smem_B</span><span class=p>);</span>
+</span></span><span class=line><span class=ln>14</span><span class=cl>
+</span></span><span class=line><span class=ln>15</span><span class=cl><span class=c1>// 4. 用TiledMMA在register中计算
+</span></span></span><span class=line><span class=ln>16</span><span class=cl><span class=c1></span><span class=n>gemm</span><span class=p>(</span><span class=n>tiled_mma</span><span class=p>,</span> <span class=n>smem_A</span><span class=p>,</span> <span class=n>smem_B</span><span class=p>,</span> <span class=n>accum</span><span class=p>);</span>
+</span></span><span class=line><span class=ln>17</span><span class=cl>
+</span></span><span class=line><span class=ln>18</span><span class=cl><span class=c1>// 5. 把结果写回global memory
+</span></span></span><span class=line><span class=ln>19</span><span class=cl><span class=c1></span><span class=n>copy</span><span class=p>(</span><span class=n>tiled_copy_r2g</span><span class=p>,</span> <span class=n>accum</span><span class=p>,</span> <span class=n>tile_C</span><span class=p>);</span>
+</span></span></code></pre></div><p>这个框架看起来没有比手写CUDA简单，但是它的优势在于每个部分都变成了语义清晰的对象。我们可以换Layout，可以换Copy Atom，可以换MMA Atom，可以换tile shape，而不是在一堆整数下标中做考古。我们可以很简单地实验不同tile shape对性能的影响，而不用更改很多数值计算的逻辑。同时这样写出来的代码可读性极高，省去了阅读手写CUDA中无规则运算的困难。</p><h1 id=cute的编程思想>CuTe的编程思想<a hidden class=anchor aria-hidden=true href=#cute的编程思想>#</a></h1><p>到这里我们可以总结一下CuTe的编程思想。CuTe表面上是一个C++模板库，实际上它强迫我们用一种更结构化的方式思考CUDA kernel。</p><h1 id=学习建议>学习建议<a hidden class=anchor aria-hidden=true href=#学习建议>#</a></h1><p>CuTe的学习曲线非常陡。它难的地方不是单个概念，而是多个概念叠在一起之后，类型系统会把你带到一个非常抽象的地方。博主会按如下顺序来组织整个教程。</p><ol><li>Layout</li><li>layout algebra</li><li>Tensor</li><li>SM80 <code>TiledMMA</code>和<code>TiledCopy</code>。</li><li>SM80 Dense HGEMM WalkThrough</li><li>SM90 GMMA and TMA</li><li>SM100 tcgen05 and TMEM</li><li>SM100 Dense fp8 GEMM WalkThrough</li><li>SM90 Fused Multi-head Attention</li><li>SM100 Multi-Latent Attention</li><li>SM100 Deepseek Sparse Attention</li></ol><h1 id=写在最后>写在最后<a hidden class=anchor aria-hidden=true href=#写在最后>#</a></h1><p>CuTe的本质是一套面向GPU高性能计算的编译期抽象。它把过去手写CUDA kernel中最容易混乱的部分，也就是索引、布局、切分、搬运和硬件MMA映射，统一放进了类型系统和模板系统里。</p><p>这带来的好处非常明显：代码可以组合，抽象可以优化，很多错误可以在编译期暴露，同一套逻辑也更容易适配不同tile shape和硬件指令。但代价同样明显：代码更抽象，类型更复杂，报错更难看，学习门槛也更高。不过学习CuTe仍然非常promising，CuTe可以说是现代算子开发皇冠上的明珠，基本所有基模厂都用CuTe来写sota算子(DeepGemm, KDA, etc.)，其能提供的粒度控制，自由度和性能不是其他任何一种语言能够比拟的。</p><h1 id=最后的最后>最后的最后<a hidden class=anchor aria-hidden=true href=#最后的最后>#</a></h1><p>有的读者可能会有些疑惑，使用CuTe可以彻底消灭运行时计算索引的开销吗？这其实是一个美丽的误会。我们必须直面硬件的物理现实：threadIdx.x 是一个纯粹的运行时变量（只有当 GPU 核函数在硬件核心上跑起来、具体的线程被调度时，它才知道自己是谁）。既然 threadIdx.x 是动态的，那么它衍生出来的 lane, row, col 也必然只能在运行时由 GPU 的算术逻辑单元（CUDA core）现场计算。任何黑魔法都无法在编译期未卜先知。CuTe真正消灭的是Layout的编译期解算内存几何拓扑和防止更复杂的非二的幂次映射发生优化退化。但是CUDA core是可以与Tensor Core 并行计算的，这就是为什么cublas等高度优化的线性代数库仍然能几乎达到计算卡标称的吞吐。</p><p>简单来说，CuTe消灭了基本上所有在编译期已知的数值计算。但是CuTe最大价值在于消灭程序员的心智开销，或者说增加代码的可读性。使用CuTe不一定能写出来性能最好的代码（当然，据作者经验，经常是比raw CUDA性能好很多），但是一定能写出来可读性很好的代码。</p><h1 id=最后的最后的最后>最后的最后的最后<a hidden class=anchor aria-hidden=true href=#最后的最后的最后>#</a></h1><p>有的读者还可能会疑惑，CUTLASS和CuTe到底是什么关系呢，听起来好像我用CuTe也能组装出超高性能的GEMM，为什么还需要CUTLASS呢？简单的说，CuTe像一套高性能的赛车配件，但是你要亲手设计组装。CUTLASS像一个赛车工厂，用CuTe提供的高性能配件，自动地组装出高性能的赛车。回到计算上来，CuTe 是一个专注于“张量描述与硬件映射”的底层库。而 CUTLASS 是建立在 CuTe 之上、开箱即用的高性能矩阵乘法框架。CUTLASS会处理复杂的流水线与异步控制，边缘处理与对齐等一个实际的高性能的GEMM的kernel要考虑的所有事情。如果你要写一个规整的，传统的gemm-like (batched-gemm，grouped-gemm，etc.) kernel，那么CUTLASS将是你的不二之选。但是如果是实现Flash Attention这种访存模式和gemm不同的kernel，CuTe将是最强而有力的工具。</p></div><footer class=post-footer><ul class=post-tags><li><a href=https://liyuu1ove.github.io/tags/cute/>CuTe</a></li></ul></footer></article></main><footer class=footer><span>&copy; 2026 <a href=https://liyuu1ove.github.io/>鲤鱼爱的神秘小屋</a></span> ·
+<span>Powered by
+<a href="https://gohugo.io/?utm_source=papermod" rel=noopener target=_blank>Hugo</a> &
+        <a href=https://github.com/adityatelange/hugo-PaperMod/ rel=noopener target=_blank>PaperMod</a></span></footer><a href=#top id=top-link class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey=g><svg viewBox="0 0 24 24" fill="none" stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up"><polyline points="17 11 12 6 7 11"/><polyline points="17 18 12 13 7 18"/></svg>
+</a><script>let menu=document.getElementById("menu");if(menu){const e=localStorage.getItem("menu-scroll-position");e&&(menu.scrollLeft=parseInt(e,10)),menu.onscroll=function(){localStorage.setItem("menu-scroll-position",menu.scrollLeft)}}document.querySelectorAll('a[href^="#"]').forEach(e=>{e.addEventListener("click",function(e){e.preventDefault();var t=this.getAttribute("href").substr(1);window.matchMedia("(prefers-reduced-motion: reduce)").matches?document.querySelector(`[id='${decodeURIComponent(t)}']`).scrollIntoView():document.querySelector(`[id='${decodeURIComponent(t)}']`).scrollIntoView({behavior:"smooth"}),t==="top"?history.replaceState(null,null," "):history.pushState(null,null,`#${t}`)})})</script><script>var toplink=document.getElementById("top-link");window.onscroll=function(){const e=window.innerHeight;document.body.scrollTop>e||document.documentElement.scrollTop>e?toplink.classList.remove("hidden"):toplink.classList.add("hidden")}</script><script>document.getElementById("theme-toggle").addEventListener("click",()=>{const e=document.querySelector("html");e.dataset.theme==="dark"?(e.dataset.theme="light",localStorage.setItem("pref-theme","light")):(e.dataset.theme="dark",localStorage.setItem("pref-theme","dark"))})</script></body></html>

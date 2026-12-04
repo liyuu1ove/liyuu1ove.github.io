@@ -1,442 +1,90 @@
-<!DOCTYPE html>
-<html lang="zh" dir="auto" data-theme="light">
-
-<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
-<meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<meta name="robots" content="index, follow">
-<title>Technical Blog | 鲤鱼爱的神秘小屋</title>
-<meta name="keywords" content="">
-<meta name="description" content="个人主页、论文、技术博客与随笔">
-<meta name="author" content="liyuu1ove_">
-<link rel="canonical" href="http://localhost:1313/categories/technical-blog/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.7f4a0b4bd8adefea2d8acdf9bcbadf0c42953f91b6cc04e5f46ac9858979100f.css" integrity="sha256-f0oLS9it7&#43;otis35vLrfDEKVP5G2zATl9GrJhYl5EA8=" rel="preload stylesheet" as="style">
-<link rel="icon" href="http://localhost:1313/favicon.ico">
-<link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
-<link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
-<link rel="apple-touch-icon" href="http://localhost:1313/apple-touch-icon.png">
-<link rel="mask-icon" href="http://localhost:1313/safari-pinned-tab.svg">
-<meta name="theme-color" content="#2e2e33">
-<meta name="msapplication-TileColor" content="#2e2e33">
-<link rel="alternate" type="application/rss+xml" href="http://localhost:1313/categories/technical-blog/index.xml" title="rss">
-<link rel="alternate" hreflang="zh" href="http://localhost:1313/categories/technical-blog/">
-<noscript>
-    <style>
-        #theme-toggle,
-        .top-link {
-            display: none;
-        }
-
-    </style>
-</noscript>
-<script>
-    if (localStorage.getItem("pref-theme") === "dark") {
-        document.querySelector("html").dataset.theme = 'dark';
-    }
-
-</script><script>
-  (function () {
-    var params = new URLSearchParams(window.location.search);
-    var forcedTheme = params.get("theme");
-    var exportMode = params.get("export");
-    if (forcedTheme === "dark" || forcedTheme === "light") {
-      document.documentElement.dataset.theme = forcedTheme;
-      localStorage.setItem("pref-theme", forcedTheme);
-    }
-    if (exportMode) {
-      document.documentElement.dataset.export = exportMode;
-      document.body && document.body.classList.add("export-" + exportMode);
-    }
-  })();
-</script>
-
-<style>
-  body,
-  .post-content,
-  .catalog-page,
-  .academic-home,
-  .about-block,
-  .news-list,
-  .compact-section,
-  .publication-body,
-  .search-page,
-  .searchbox-page input,
-  .nav-search input {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu,
-      Cantarell, "Open Sans", "Helvetica Neue", "PingFang SC", "Hiragino Sans GB",
-      "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", "WenQuanYi Micro Hei",
-      sans-serif;
-  }
-
-  code,
-  pre,
-  .catalog-date,
-  .academic-section h2 span {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
-      "Liberation Mono", "DejaVu Sans Mono", "Sarasa Mono SC",
-      "Noto Sans Mono CJK SC", monospace;
-  }
-</style>
-<meta property="og:url" content="http://localhost:1313/categories/technical-blog/">
-  <meta property="og:site_name" content="鲤鱼爱的神秘小屋">
-  <meta property="og:title" content="Technical Blog">
-  <meta property="og:description" content="个人主页、论文、技术博客与随笔">
-  <meta property="og:locale" content="zh_cn">
-  <meta property="og:type" content="website">
-
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Technical Blog">
-  <meta name="twitter:description" content="个人主页、论文、技术博客与随笔">
-
-</head>
-<body class="list" id="top">
-    <header class="header">
-  <nav class="header-nav">
-    <div class="logo"><a href="/" accesskey="h" title="鲤鱼爱的神秘小屋 (Alt + H)">鲤鱼爱的神秘小屋</a>
-      <div class="logo-switches">
-        <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
-          <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-          <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="5"></circle>
-            <line x1="12" y1="1" x2="12" y2="3"></line>
-            <line x1="12" y1="21" x2="12" y2="23"></line>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-            <line x1="1" y1="12" x2="3" y2="12"></line>
-            <line x1="21" y1="12" x2="23" y2="12"></line>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-          </svg>
-        </button>
-        <span class="nav-sep">|</span>
-        <ul class="lang-menu">
-          <li>
-            <a href="/en/" title="English" aria-label="English">English</a>
-          </li>
-        </ul>
-      </div>
-    </div><ul id="menu" class="menu">
-      <li>
-        <a href="/" title="主页">
-          <span>主页</span>
-        </a>
-      </li>
-      <li>
-        <a href="/about/" title="关于我">
-          <span>关于我</span>
-        </a>
-      </li>
-      <li>
-        <a href="/publications/" title="发表">
-          <span>发表</span>
-        </a>
-      </li>
-      <li>
-        <a href="/technical-blog/" title="技术博客">
-          <span>技术博客</span>
-        </a>
-      </li>
-      <li>
-        <a href="/essays/" title="科研之外">
-          <span>科研之外</span>
-        </a>
-      </li>
-    </ul>
-
-    <form class="nav-search" action="/search/" method="get" role="search">
-      <label class="nav-search-label" for="nav-search-input">搜索</label>
-      <input
-        id="nav-search-input"
-        name="q"
-        type="search"
-        autocomplete="off"
-        placeholder="搜索文章"
-      >
-      <button class="nav-search-button" type="submit" aria-label="打开搜索">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="11" cy="11" r="7"></circle>
-          <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
-        </svg>
-      </button>
-    </form>
-  </nav>
-</header>
-<main class="main"> 
-<header class="page-header">
-  <h1>
-    Technical Blog
-  </h1>
-</header>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Cute Starter 11
-      <span class="entry-hint" title="Draft">
-        <svg xmlns="http://www.w3.org/2000/svg" height="20" viewBox="0 -960 960 960" fill="currentColor">
-          <path
-            d="M160-410v-60h300v60H160Zm0-165v-60h470v60H160Zm0-165v-60h470v60H160Zm360 580v-123l221-220q9-9 20-13t22-4q12 0 23 4.5t20 13.5l37 37q9 9 13 20t4 22q0 11-4.5 22.5T862.09-380L643-160H520Zm300-263-37-37 37 37ZM580-220h38l121-122-18-19-19-18-122 121v38Zm141-141-19-18 37 37-18-19Z" />
-        </svg>
-      </span>
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p></p>
-  </div>
-  <footer class="entry-footer"><span title='2026-09-01 16:38:17 +0800 +0800'>2026年9月1日</span>&nbsp;·&nbsp;<span>阅读此文大概需要 分钟</span>&nbsp;·&nbsp;<span>liyuu1ove_</span></footer>
-  <a class="entry-link" aria-label="post link to Cute Starter 11" href="http://localhost:1313/technical-blog/cute-starter-11/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">CuTe学习9-SM100 Tensor Memory and tcgen05
-      <span class="entry-hint" title="Draft">
-        <svg xmlns="http://www.w3.org/2000/svg" height="20" viewBox="0 -960 960 960" fill="currentColor">
-          <path
-            d="M160-410v-60h300v60H160Zm0-165v-60h470v60H160Zm0-165v-60h470v60H160Zm360 580v-123l221-220q9-9 20-13t22-4q12 0 23 4.5t20 13.5l37 37q9 9 13 20t4 22q0 11-4.5 22.5T862.09-380L643-160H520Zm300-263-37-37 37 37ZM580-220h38l121-122-18-19-19-18-122 121v38Zm141-141-19-18 37 37-18-19Z" />
-        </svg>
-      </span>
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p></p>
-  </div>
-  <footer class="entry-footer"><span title='2026-09-01 16:38:04 +0800 +0800'>2026年9月1日</span>&nbsp;·&nbsp;<span>阅读此文大概需要 分钟</span>&nbsp;·&nbsp;<span>liyuu1ove_</span></footer>
-  <a class="entry-link" aria-label="post link to CuTe学习9-SM100 Tensor Memory and tcgen05" href="http://localhost:1313/technical-blog/cute-starter-10/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">CuTe学习7-CuTe swizzle and TMA swizzle
-      <span class="entry-hint" title="Draft">
-        <svg xmlns="http://www.w3.org/2000/svg" height="20" viewBox="0 -960 960 960" fill="currentColor">
-          <path
-            d="M160-410v-60h300v60H160Zm0-165v-60h470v60H160Zm0-165v-60h470v60H160Zm360 580v-123l221-220q9-9 20-13t22-4q12 0 23 4.5t20 13.5l37 37q9 9 13 20t4 22q0 11-4.5 22.5T862.09-380L643-160H520Zm300-263-37-37 37 37ZM580-220h38l121-122-18-19-19-18-122 121v38Zm141-141-19-18 37 37-18-19Z" />
-        </svg>
-      </span>
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>Why Swizzle swizzle在算子开发中主要有两层意思，一个是从Global Memory读到Shared Memory时，用于提高L2缓存命中率的优化。另一种是写入/读取Shared Memory时防止出现Bank Conflict的优化，本篇主要介绍后者。
-我们需要Swizzle有两方面原因，首先是要防止出现Bank Conflict，其次是ldmatrix/wgmma/tcgen05从shared Memory取操作数要求特定的排列。这种特定的排列会出现，也是为了防止bank conflict，所以这两个原因本质上是一样的。
-本篇会先介绍bank conflict，然后介绍CuTe
-Shared Memory and Bank Conflict Bank Conflict这节我有点懒得写了，用AI代劳了，后面两节是手搓的。 TODO：介绍Shared Memory Bank物理结构，然后介绍Bank Conflict。
-CuTe swizzle TMA swizzle</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-09-01 16:12:34 +0800 +0800'>2026年9月1日</span>&nbsp;·&nbsp;<span>阅读此文大概需要 分钟</span>&nbsp;·&nbsp;<span>liyuu1ove_</span></footer>
-  <a class="entry-link" aria-label="post link to CuTe学习7-CuTe swizzle and TMA swizzle" href="http://localhost:1313/technical-blog/cute-starter-7-aside/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">CuTe学习9-SM90 Warp Specialized GEMM WalkThrough
-      <span class="entry-hint" title="Draft">
-        <svg xmlns="http://www.w3.org/2000/svg" height="20" viewBox="0 -960 960 960" fill="currentColor">
-          <path
-            d="M160-410v-60h300v60H160Zm0-165v-60h470v60H160Zm0-165v-60h470v60H160Zm360 580v-123l221-220q9-9 20-13t22-4q12 0 23 4.5t20 13.5l37 37q9 9 13 20t4 22q0 11-4.5 22.5T862.09-380L643-160H520Zm300-263-37-37 37 37ZM580-220h38l121-122-18-19-19-18-122 121v38Zm141-141-19-18 37 37-18-19Z" />
-        </svg>
-      </span>
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p></p>
-  </div>
-  <footer class="entry-footer"><span title='2026-08-31 17:39:08 +0800 +0800'>2026年8月31日</span>&nbsp;·&nbsp;<span>阅读此文大概需要 分钟</span>&nbsp;·&nbsp;<span>liyuu1ove_</span></footer>
-  <a class="entry-link" aria-label="post link to CuTe学习9-SM90 Warp Specialized GEMM WalkThrough" href="http://localhost:1313/technical-blog/cute-starter-9/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">CuTe学习8-SM90 WGMMA
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>WGMMA WGMMA（Warp-Group Matrix Multiply-Accumulate）是NVIDIA Hopper引入的Tensor Core指令族。它把参与一次矩阵乘加的协作单位从一个 Warp 扩展为一个 Warp Group。
+<!doctype html><html lang=zh dir=auto data-theme=light><head><meta charset=utf-8><meta http-equiv=X-UA-Compatible content="IE=edge"><meta name=viewport content="width=device-width,initial-scale=1,shrink-to-fit=no"><meta name=robots content="index, follow"><title>Technical Blog | 鲤鱼爱的神秘小屋</title>
+<meta name=keywords content><meta name=description content="个人主页、论文、技术博客与随笔"><meta name=author content="liyuu1ove_"><link rel=canonical href=https://liyuu1ove.github.io/categories/technical-blog/><link crossorigin=anonymous href=/assets/css/stylesheet.7f4a0b4bd8adefea2d8acdf9bcbadf0c42953f91b6cc04e5f46ac9858979100f.css integrity="sha256-f0oLS9it7+otis35vLrfDEKVP5G2zATl9GrJhYl5EA8=" rel="preload stylesheet" as=style><link rel=icon href=https://liyuu1ove.github.io/favicon.ico><link rel=icon type=image/png sizes=16x16 href=https://liyuu1ove.github.io/favicon-16x16.png><link rel=icon type=image/png sizes=32x32 href=https://liyuu1ove.github.io/favicon-32x32.png><link rel=apple-touch-icon href=https://liyuu1ove.github.io/apple-touch-icon.png><link rel=mask-icon href=https://liyuu1ove.github.io/safari-pinned-tab.svg><meta name=theme-color content="#2e2e33"><meta name=msapplication-TileColor content="#2e2e33"><link rel=alternate type=application/rss+xml href=https://liyuu1ove.github.io/categories/technical-blog/index.xml title=rss><link rel=alternate hreflang=zh href=https://liyuu1ove.github.io/categories/technical-blog/><noscript><style>#theme-toggle,.top-link{display:none}</style></noscript><script>localStorage.getItem("pref-theme")==="dark"&&(document.querySelector("html").dataset.theme="dark")</script><script>(function(){var n=new URLSearchParams(window.location.search),e=n.get("theme"),t=n.get("export");(e==="dark"||e==="light")&&(document.documentElement.dataset.theme=e,localStorage.setItem("pref-theme",e)),t&&(document.documentElement.dataset.export=t,document.body&&document.body.classList.add("export-"+t))})()</script><style>body,.post-content,.catalog-page,.academic-home,.about-block,.news-list,.compact-section,.publication-body,.search-page,.searchbox-page input,.nav-search input{font-family:-apple-system,BlinkMacSystemFont,segoe ui,Roboto,Oxygen,Ubuntu,Cantarell,open sans,helvetica neue,pingfang sc,hiragino sans gb,microsoft yahei,noto sans cjk sc,noto sans sc,wenquanyi micro hei,sans-serif}code,pre,.catalog-date,.academic-section h2 span{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,liberation mono,dejavu sans mono,sarasa mono sc,noto sans mono cjk sc,monospace}</style><meta property="og:url" content="https://liyuu1ove.github.io/categories/technical-blog/"><meta property="og:site_name" content="鲤鱼爱的神秘小屋"><meta property="og:title" content="Technical Blog"><meta property="og:description" content="个人主页、论文、技术博客与随笔"><meta property="og:locale" content="zh_cn"><meta property="og:type" content="website"><meta name=twitter:card content="summary"><meta name=twitter:title content="Technical Blog"><meta name=twitter:description content="个人主页、论文、技术博客与随笔"></head><body class=list id=top><header class=header><nav class=header-nav><div class=logo><a href=/ accesskey=h title="鲤鱼爱的神秘小屋 (Alt + H)">鲤鱼爱的神秘小屋</a><div class=logo-switches><button id=theme-toggle class=theme-toggle accesskey=t title="(Alt + T)" aria-label="Toggle theme">
+<svg class="moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+<svg class="sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+</button>
+<span class=nav-sep>|</span><ul class=lang-menu><li><a href=/en/ title=English aria-label=English>English</a></li></ul></div></div><ul id=menu class=menu><li><a href=/ title=主页><span>主页</span></a></li><li><a href=/about/ title=关于我><span>关于我</span></a></li><li><a href=/publications/ title=发表><span>发表</span></a></li><li><a href=/technical-blog/ title=技术博客><span>技术博客</span></a></li><li><a href=/essays/ title=科研之外><span>科研之外</span></a></li></ul><form class=nav-search action=/search/ method=get role=search><label class=nav-search-label for=nav-search-input>搜索</label>
+<input id=nav-search-input name=q type=search autocomplete=off placeholder=搜索文章>
+<button class=nav-search-button type=submit aria-label=打开搜索><svg viewBox="0 0 24 24" fill="none" stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.65" y2="16.65"/></svg></button></form></nav></header><main class=main><header class=page-header><h1>Technical Blog</h1></header><article class="post-entry tag-entry"><header class=entry-header><h2 class=entry-hint-parent>CuTe学习8-SM90 WGMMA</h2></header><div class=entry-content><p>WGMMA WGMMA（Warp-Group Matrix Multiply-Accumulate）是NVIDIA Hopper引入的Tensor Core指令族。它把参与一次矩阵乘加的协作单位从一个 Warp 扩展为一个 Warp Group。
 SM90_64x64x16_F16F16F16_SS 我们先观察一条指令及其在 CuTe 中的封装：
 1SM90_64x64x16_F16F16F16_SS 2wgmma.mma_async.sync.aligned.m64n64k16.f16.f16.f16 m64n64k16 表示本条指令覆盖 64x64x16 的 MMA tile。 SS 表示 A、B 都通过 64-bit shared-memory descriptor 访问，直接从Shared Memory中取数。CuTe也封装了 RS 等形态，允许其中一个操作数来自寄存器。 mma_async 表示指令提交到异步队列，指令发射后即退休。 sync.aligned 仍然要求整个 128-thread warp group 在相同控制流位置、以相同参数发射指令。async 不等于四个 Warp 可以各自独立调用。 WGMMA新特性主要在支持更大的矩阵形状、从 Shared Memory 直接读取操作数，以及异步发射和完成通知。
 Warp Group 与更大的 Tile Ampere 的 mma.sync 通常以一个 Warp 为协作单位，FP16 常见的单条指令形状是 m16n8k16。如果要计算更大的输出 tile，就需要排列很多条 MMA，并在指令之间安排寄存器搬运和同步。Hopper 的 WGMMA 由 128 个线程共同完成，一条指令可以覆盖 m64n64k16 到 m64n256k16 等更宽的输出形状，减少了指令和元数据开销。
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-08-27 10:29:37 +0800 +0800'>2026年8月27日</span>&nbsp;·&nbsp;<span>阅读此文大概需要15分钟</span>&nbsp;·&nbsp;<span>liyuu1ove_</span></footer>
-  <a class="entry-link" aria-label="post link to CuTe学习8-SM90 WGMMA" href="http://localhost:1313/technical-blog/cute-starter-8/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">CuTe学习7-SM90 TMA and mbarrier
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>TMA Source from ServeTheHome
+...</p></div><footer class=entry-footer><span title='2026-08-27 10:29:37 +0800 CST'>2026年8月27日</span>&nbsp;·&nbsp;<span>阅读此文大概需要15分钟</span>&nbsp;·&nbsp;<span>liyuu1ove_</span></footer><a class=entry-link aria-label="post link to CuTe学习8-SM90 WGMMA" href=https://liyuu1ove.github.io/technical-blog/cute-starter-8/></a></article><article class="post-entry tag-entry"><header class=entry-header><h2 class=entry-hint-parent>CuTe学习7-SM90 TMA and mbarrier</h2></header><div class=entry-content><p>TMA Source from ServeTheHome
 TMA（Tensor Memory Accelerator）是Hopper架构中引入的异步内存搬运专用硬件。具体来讲，TMA完全接手了本该由线程处理的地址计算和越界检查，同时可以执行硬件级别的swizzle。TMA还支持cluster内multicast，cluster内SM单元shared memory通信这类cluster内通信特性。TMA还引入了硬件级别的同步原语mbarrier，可以提供更细粒度的同步机制。接下来笔者将结合CuTe封装讲解TMA的特性和用法。
 CUtensorMap TMA依赖于host中创建的descriptor来计算目标内存的地址，该描述符在cuda中被封装为128字节(byte)的结构体，该结构体在硬件层面编码了描述一个张量及其切片模式所需要的所有元数据，目前nvidia仍未公布该结构体内具体成员。我们在host通过cuda api创建CUtensorMap。
 1CUtensorMap tma_desc; 2uint64_t globalDim[2] = {1024, 2048}; // 全局矩阵尺寸 1024x2048 3uint64_t globalStrides[1] = {2048 * sizeof(half)}; // 跨度 4uint32_t boxDim[2] = {64, 128}; // 每次 TMA 搬运 64x128 的 Tile 5 6cuTensorMapEncodeTiled( 7 &amp;tma_desc, // 输出的描述符指针 8 CU_TENSOR_MAP_DATA_TYPE_FLOAT16,// 数据类型 9 2, // 维度数 (2D) 10 globalAddr, // Global Memory 指针 11 globalDim, globalStrides, 12 boxDim, 13 elementStrides, 14 CU_TENSOR_MAP_INTERLEAVE_NONE, 15 CU_TENSOR_MAP_SWIZZLE_128B, // 写入 Shared Memory 时的自动 Swizzle 模式 16 CU_TENSOR_MAP_L2_PROMOTION_L2_128B, 17 CU_TENSOR_MAP_FLOAT_OOB_FILL_NONE 18); 然后我们将desc按值传递给device函数，就可以在核函数中调用
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-08-11 16:17:16 +0800 +0800'>2026年8月11日</span>&nbsp;·&nbsp;<span>阅读此文大概需要好几分钟</span>&nbsp;·&nbsp;<span>liyuu1ove_</span></footer>
-  <a class="entry-link" aria-label="post link to CuTe学习7-SM90 TMA and mbarrier" href="http://localhost:1313/technical-blog/cute-starter-7/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">CuTe学习6-SM80 CuTe GEMM Walk Through
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>Overview 本文分析基于Ampere架构的dense HGEMM。
+...</p></div><footer class=entry-footer><span title='2026-08-11 16:17:16 +0800 CST'>2026年8月11日</span>&nbsp;·&nbsp;<span>阅读此文大概需要好几分钟</span>&nbsp;·&nbsp;<span>liyuu1ove_</span></footer><a class=entry-link aria-label="post link to CuTe学习7-SM90 TMA and mbarrier" href=https://liyuu1ove.github.io/technical-blog/cute-starter-7/></a></article><article class="post-entry tag-entry"><header class=entry-header><h2 class=entry-hint-parent>CuTe学习6-SM80 CuTe GEMM Walk Through</h2></header><div class=entry-content><p>Overview 本文分析基于Ampere架构的dense HGEMM。
 GEMM Hierarchy Source from CUTLASS, modify applied
 从流程上来讲，使用CuTe编写的代码和Raw CUDA进行的HGEMM没有本质区别，也没有用到全新的优化方式，仍然是SM80优化的那一套。CuTe把曾经几乎没有可读性的，复杂的坐标计算重构为了CuTe的Tensor分块和切片，操作tensor的每个函数都有明确的语义。本文会重点解释参与运算的矩阵是如何被TiledMMA和TiledCopy重新组织，分块和切片的，而不是讲解如何在SM80上面优化一个HGEMM，较为基础的优化部分本文会略过。本文代码基于CuTe Tutorial。
 本文会按照GEMM tiling的顺序进行讲解。本文会使用d表示动态整数，s表示静态整数。
 function calling structure 1int main(){//初始化参数，parsing，profiling 2 gemm_tn(){// warpper，实例化TiledMMA，TiledCopy等，并且launch kernel 3 gemm_device() // device kernel，处理核心逻辑（Tiling，Copy，Compute） 4 } 5} 我们在行文时会用gemm_tn()和 gemm_device()来区分代码处在的层级。
-gemm_device() signature 1template &lt;class ProblemShape, class CtaTiler, 2 class TA, class AStride, class ASmemLayout, class TiledCopyA, class S2RAtomA, 3 class TB, class BStride, class BSmemLayout, class TiledCopyB, class S2RAtomB, 4 class TC, class CStride, class CSmemLayout, class TiledMma, 5 class Alpha, class Beta&gt; 6__global__ static 7__launch_bounds__(decltype(size(TiledMma{}))::value) 8void 9gemm_device(ProblemShape shape_MNK, CtaTiler cta_tiler, 10 TA const* A, AStride dA, ASmemLayout sA_layout, TiledCopyA copy_a, S2RAtomA s2r_atom_a, 11 TB const* B, BStride dB, BSmemLayout sB_layout, TiledCopyB copy_b, S2RAtomB s2r_atom_b, 12 TC * C, CStride dC, CSmemLayout , TiledMma mma, 13 Alpha alpha, Beta beta) 其中一些参数的含义和类型如下：
+gemm_device() signature 1template &lt;class ProblemShape, class CtaTiler, 2 class TA, class AStride, class ASmemLayout, class TiledCopyA, class S2RAtomA, 3 class TB, class BStride, class BSmemLayout, class TiledCopyB, class S2RAtomB, 4 class TC, class CStride, class CSmemLayout, class TiledMma, 5 class Alpha, class Beta> 6__global__ static 7__launch_bounds__(decltype(size(TiledMma{}))::value) 8void 9gemm_device(ProblemShape shape_MNK, CtaTiler cta_tiler, 10 TA const* A, AStride dA, ASmemLayout sA_layout, TiledCopyA copy_a, S2RAtomA s2r_atom_a, 11 TB const* B, BStride dB, BSmemLayout sB_layout, TiledCopyB copy_b, S2RAtomB s2r_atom_b, 12 TC * C, CStride dC, CSmemLayout , TiledMma mma, 13 Alpha alpha, Beta beta) 其中一些参数的含义和类型如下：
 ProblemShape 矩阵乘法的形状，直接使用make_shape(m,n,k)封装了三个dynamic int。本文使用d5120，d5120，d4096
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-07-13 17:29:09 +0800 +0800'>2026年7月13日</span>&nbsp;·&nbsp;<span>阅读此文大概需要38分钟</span>&nbsp;·&nbsp;<span>liyuu1ove_</span></footer>
-  <a class="entry-link" aria-label="post link to CuTe学习6-SM80 CuTe GEMM Walk Through" href="http://localhost:1313/technical-blog/cute-starter-6/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">CuTe学习5-Copy Atom
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>Copy Hierarchy 前面介绍MMA时，我们从一条PTX指令一路向上讲到了MMA_Atom、TiledMMA、ThrMMA和cute::gemm。CuTe中的copy也遵循类似的层次：最底层包装具体的数据搬运指令，中间层描述指令的Thread-Value映射，再向上把一条指令扩展成多个线程协作的copy tile，最后由cute::copy真正执行搬运。
+...</p></div><footer class=entry-footer><span title='2026-07-13 17:29:09 +0800 CST'>2026年7月13日</span>&nbsp;·&nbsp;<span>阅读此文大概需要38分钟</span>&nbsp;·&nbsp;<span>liyuu1ove_</span></footer><a class=entry-link aria-label="post link to CuTe学习6-SM80 CuTe GEMM Walk Through" href=https://liyuu1ove.github.io/technical-blog/cute-starter-6/></a></article><article class="post-entry tag-entry"><header class=entry-header><h2 class=entry-hint-parent>CuTe学习5-Copy Atom</h2></header><div class=entry-content><p>Copy Hierarchy 前面介绍MMA时，我们从一条PTX指令一路向上讲到了MMA_Atom、TiledMMA、ThrMMA和cute::gemm。CuTe中的copy也遵循类似的层次：最底层包装具体的数据搬运指令，中间层描述指令的Thread-Value映射，再向上把一条指令扩展成多个线程协作的copy tile，最后由cute::copy真正执行搬运。
 CuTe Copy Hierarchy CopyOperation：包装一条具体的copy指令，声明指令的source/destination寄存器接口。 Copy_Traits：描述该指令需要多少线程，以及source和destination两侧的bit级Thread-Value Layout。 Copy_Atom：把bit级Traits重解释为指定逻辑元素类型，形成一次最小copy操作。 TiledCopy：把Copy Atom铺到更大的逻辑tile上，描述多个线程分别负责哪些value。 ThrCopy：固定当前thread id，并用partition_S/D切出该线程的source/destination视图。 cute::copy：沿Tensor的外层mode循环，最终调用Copy Atom中的底层指令。 本文使用两条Ampere GEMM中常见的路径作为主例子：
-1GMEM --cp.async--&gt; SMEM --ldmatrix--&gt; RMEM --mma.sync--&gt; Tensor Core cp.async解决global memory到shared memory的异步、向量化搬运；ldmatrix解决shared memory中的矩阵tile如何按照Tensor Core需要的fragment布局进入每个lane的寄存器。理解这两种完全不同的指令之后，Copy_Atom为什么需要同时描述source和destination映射也就比较直观了。
+1GMEM --cp.async--> SMEM --ldmatrix--> RMEM --mma.sync--> Tensor Core cp.async解决global memory到shared memory的异步、向量化搬运；ldmatrix解决shared memory中的矩阵tile如何按照Tensor Core需要的fragment布局进入每个lane的寄存器。理解这两种完全不同的指令之后，Copy_Atom为什么需要同时描述source和destination映射也就比较直观了。
 CopyOperation CopyOperation是最靠近硬件的一层。和MMAOperation类似，它声明了PTX需要用到的寄存器数量和包装了PTX指令。
 ldmatrix Tensor Core的MMA指令中，每个lane必须按照PTX规定的fragment格式持有A/B operand。Turing开始提供的ldmatrix正是为这个过程设计的，一个warp协作地从shared memory读取若干个8 x 8、元素宽度为16-bit的矩阵，并把结果分发到32个lane的寄存器中。
 CuTe对ldmatrix.sync.aligned.x1.m8n8.shared.b16的包装如下：
-1// Source from include/cute/arch/copy_sm75.hpp 2struct SM75_U32x1_LDSM_N 3{ 4 using SRegisters = uint128_t[1]; 5 using DRegisters = uint32_t[1]; 6 7 CUTE_HOST_DEVICE static void 8 copy(uint128_t const&amp; smem_src, 9 uint32_t&amp; dst) 10 { 11#if defined(CUTE_ARCH_LDSM_SM75_ACTIVATED) 12 uint32_t smem_int_ptr = cast_smem_ptr_to_uint(&amp;smem_src); 13 asm volatile(&#34;ldmatrix.sync.aligned.x1.m8n8.shared.b16 {%0}, [%1];\n&#34; 14 : &#34;=r&#34;(dst) 15 : &#34;r&#34;(smem_int_ptr)); 16#endif 17 } 18}; 这条指令含义如下：
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-07-10 14:21:13 +0800 +0800'>2026年7月10日</span>&nbsp;·&nbsp;<span>阅读此文大概需要30分钟</span>&nbsp;·&nbsp;<span>liyuu1ove_</span></footer>
-  <a class="entry-link" aria-label="post link to CuTe学习5-Copy Atom" href="http://localhost:1313/technical-blog/cute-starter-5/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">CuTe学习4-MmaAtom
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>MMA Hierarchy CuTe对MMA的抽象是自底向上的,大概可以分为三层。最底层是硬件指令层，包裹了架构特化的MMA PTX指令和从PTX提取的类型信息和fragment布局。中间层是逻辑抽象层，将矩阵形状映射到指令形状上，并为线程分工。顶层是gemm接口，处理循环调度和调用PTX指令。整体层次大概如下：
+1// Source from include/cute/arch/copy_sm75.hpp 2struct SM75_U32x1_LDSM_N 3{ 4 using SRegisters = uint128_t[1]; 5 using DRegisters = uint32_t[1]; 6 7 CUTE_HOST_DEVICE static void 8 copy(uint128_t const& smem_src, 9 uint32_t& dst) 10 { 11#if defined(CUTE_ARCH_LDSM_SM75_ACTIVATED) 12 uint32_t smem_int_ptr = cast_smem_ptr_to_uint(&amp;smem_src); 13 asm volatile("ldmatrix.sync.aligned.x1.m8n8.shared.b16 {%0}, [%1];\n" 14 : "=r"(dst) 15 : "r"(smem_int_ptr)); 16#endif 17 } 18}; 这条指令含义如下：
+...</p></div><footer class=entry-footer><span title='2026-07-10 14:21:13 +0800 CST'>2026年7月10日</span>&nbsp;·&nbsp;<span>阅读此文大概需要30分钟</span>&nbsp;·&nbsp;<span>liyuu1ove_</span></footer><a class=entry-link aria-label="post link to CuTe学习5-Copy Atom" href=https://liyuu1ove.github.io/technical-blog/cute-starter-5/></a></article><article class="post-entry tag-entry"><header class=entry-header><h2 class=entry-hint-parent>CuTe学习4-MmaAtom</h2></header><div class=entry-content><p>MMA Hierarchy CuTe对MMA的抽象是自底向上的,大概可以分为三层。最底层是硬件指令层，包裹了架构特化的MMA PTX指令和从PTX提取的类型信息和fragment布局。中间层是逻辑抽象层，将矩阵形状映射到指令形状上，并为线程分工。顶层是gemm接口，处理循环调度和调用PTX指令。整体层次大概如下：
 Source from https://zhuanlan.zhihu.com/p/663092747
-MMAOperation：最底层的硬件指令包装，定义寄存器数量和真正的PTX指令调用。 MMA_Traits&lt;MMAOperation&gt;：类型萃取层，告诉CuTe这个MMA指令的输入输出类型、M/N/K形状、线程和值的布局。 MMA_Atom：给定硬件架构下的一次最小MMA计算单元。 TiledMMA：把一个MMA_Atom映射到更大的M/N/K tile，并描述线程如何覆盖这个大tile。 ThrMMA：某一个具体线程看到的MMA视图，负责切出该线程自己的A/B/C fragment。 cute::gemm：最终执行入口，根据Tensor rank逐层dispatch，最后落到mma_atom.call()。 本文使用Ampere的SM80_16x8x16_F32F16F16F32_TN作为主例子介绍CuTe MMA各抽象层级，使用Ampere架构介绍是因为其相对简单直接，而且兼容Ampere架构的卡相对好找(RTX 30系及之后，A100，L40，etc.)，后面会有文章介绍Hopper和Blackwell。
+MMAOperation：最底层的硬件指令包装，定义寄存器数量和真正的PTX指令调用。 MMA_Traits&lt;MMAOperation>：类型萃取层，告诉CuTe这个MMA指令的输入输出类型、M/N/K形状、线程和值的布局。 MMA_Atom：给定硬件架构下的一次最小MMA计算单元。 TiledMMA：把一个MMA_Atom映射到更大的M/N/K tile，并描述线程如何覆盖这个大tile。 ThrMMA：某一个具体线程看到的MMA视图，负责切出该线程自己的A/B/C fragment。 cute::gemm：最终执行入口，根据Tensor rank逐层dispatch，最后落到mma_atom.call()。 本文使用Ampere的SM80_16x8x16_F32F16F16F32_TN作为主例子介绍CuTe MMA各抽象层级，使用Ampere架构介绍是因为其相对简单直接，而且兼容Ampere架构的卡相对好找(RTX 30系及之后，A100，L40，etc.)，后面会有文章介绍Hopper和Blackwell。
 MMAOperation MMAOperation是最靠近硬件的一层。它包装了特定架构上的一条或一组底层MMA PTX指令。
-1// source from include/cute/arch/mma_sm80.hpp 2struct SM80_16x8x8_F32F16F16F32_TN 3{ 4 using DRegisters = float[4]; 5 using ARegisters = uint32_t[2]; 6 using BRegisters = uint32_t[1]; 7 using CRegisters = float[4]; 8 9 CUTE_HOST_DEVICE static void 10 fma(float &amp; d0, float &amp; d1, float &amp; d2, float &amp; d3, 11 uint32_t const&amp; a0, uint32_t const&amp; a1, 12 uint32_t const&amp; b0, 13 float const &amp; c0, float const &amp; c1, float const &amp; c2, float const &amp; c3) 14 { 15#if defined(CUTE_ARCH_MMA_SM80_ENABLED) 16 asm volatile( 17 &#34;mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32 &#34; 18 &#34;{%0, %1, %2, %3},&#34; 19 &#34;{%4, %5},&#34; 20 &#34;{%6},&#34; 21 &#34;{%7, %8, %9, %10};\n&#34; 22 : &#34;=f&#34;(d0), &#34;=f&#34;(d1), &#34;=f&#34;(d2), &#34;=f&#34;(d3) 23 : &#34;r&#34;(a0), &#34;r&#34;(a1), 24 &#34;r&#34;(b0), 25 &#34;f&#34;(c0), &#34;f&#34;(c1), &#34;f&#34;(c2), &#34;f&#34;(c3)); 26#endif 27 } 28}; CuTe MMA_Atom Visualization MMAOperation内部包含了两个信息：需要的的寄存器数量，和执行计算的PTX指令。
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-07-07 16:27:26 +0800 +0800'>2026年7月7日</span>&nbsp;·&nbsp;<span>阅读此文大概需要32分钟</span>&nbsp;·&nbsp;<span>liyuu1ove_</span></footer>
-  <a class="entry-link" aria-label="post link to CuTe学习4-MmaAtom" href="http://localhost:1313/technical-blog/cute-starter-4/"></a>
-</article>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">CuTe学习3-Tensor
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>Tensor 是 Layout &#43; Engine。Layout 负责把逻辑坐标映射成线性 offset，Engine 负责说明这段线性数据从哪里来、如何访问。我们接下来会先介绍 Engine，再介绍 Tensor。
-Engine 一个 Engine 对象的核心职责是管理数据的存储和访问机制，和CPP容器有些类似。传统 C&#43;&#43; Iterator 往往强调 &#43;&#43;it 这样的顺序步进。但在 GPU kernel 里，我们更常见的访问模式时随机访问，CuTe 的 Engine 就服务于这种随机访问的模式。
+1// source from include/cute/arch/mma_sm80.hpp 2struct SM80_16x8x8_F32F16F16F32_TN 3{ 4 using DRegisters = float[4]; 5 using ARegisters = uint32_t[2]; 6 using BRegisters = uint32_t[1]; 7 using CRegisters = float[4]; 8 9 CUTE_HOST_DEVICE static void 10 fma(float & d0, float & d1, float & d2, float & d3, 11 uint32_t const& a0, uint32_t const& a1, 12 uint32_t const& b0, 13 float const & c0, float const & c1, float const & c2, float const & c3) 14 { 15#if defined(CUTE_ARCH_MMA_SM80_ENABLED) 16 asm volatile( 17 "mma.sync.aligned.m16n8k8.row.col.f32.f16.f16.f32 " 18 "{%0, %1, %2, %3}," 19 "{%4, %5}," 20 "{%6}," 21 "{%7, %8, %9, %10};\n" 22 : "=f"(d0), "=f"(d1), "=f"(d2), "=f"(d3) 23 : "r"(a0), "r"(a1), 24 "r"(b0), 25 "f"(c0), "f"(c1), "f"(c2), "f"(c3)); 26#endif 27 } 28}; CuTe MMA_Atom Visualization MMAOperation内部包含了两个信息：需要的的寄存器数量，和执行计算的PTX指令。
+...</p></div><footer class=entry-footer><span title='2026-07-07 16:27:26 +0800 CST'>2026年7月7日</span>&nbsp;·&nbsp;<span>阅读此文大概需要32分钟</span>&nbsp;·&nbsp;<span>liyuu1ove_</span></footer><a class=entry-link aria-label="post link to CuTe学习4-MmaAtom" href=https://liyuu1ove.github.io/technical-blog/cute-starter-4/></a></article><article class="post-entry tag-entry"><header class=entry-header><h2 class=entry-hint-parent>CuTe学习3-Tensor</h2></header><div class=entry-content><p>Tensor 是 Layout + Engine。Layout 负责把逻辑坐标映射成线性 offset，Engine 负责说明这段线性数据从哪里来、如何访问。我们接下来会先介绍 Engine，再介绍 Tensor。
+Engine 一个 Engine 对象的核心职责是管理数据的存储和访问机制，和CPP容器有些类似。传统 C++ Iterator 往往强调 ++it 这样的顺序步进。但在 GPU kernel 里，我们更常见的访问模式时随机访问，CuTe 的 Engine 就服务于这种随机访问的模式。
 Engine的接口是std::array简化版，只暴露迭代器及其相关类型。
 1using iterator = // 迭代器类型 2using value_type = // 迭代器读写的值类型 3using reference = // 迭代器解引用后的引用类型 4iterator begin() // 起始迭代器 Engine 大体分为两类：
 ArrayEngine：Tensor 自己持有数据。 ViewEngine / ConstViewEngine：Tensor 不持有数据，只保存一个指向已有内存的迭代器或指针。 一般来说，我们很少手写 Engine 类型。创建 Tensor 时，CuTe 会根据 make_tensor 的参数自动选择合适的 Engine。
-ArrayEngine ArrayEngine 是持有数据的 Engine。它把数据作为 Tensor 对象自身的一部分保存下来，语义上接近 std::array&lt;T, N&gt;。根据元素类型是否按整字节存储，ArrayEngine 会选择不同的底层存储：
-array_aligned&lt;T, N&gt;：用于 sizeof_bits&lt;T&gt; 是 8 的倍数的类型，例如 float、half、int8_t 等。 array_subbyte&lt;T, N&gt;：用于 sub-byte 类型，例如 FP4、INT4 这类不足8-bit/1-byte的元素。 1template &lt;class T, size_t N&gt; 2struct ArrayEngine 3{ 4 using Storage = typename conditional&lt;(sizeof_bits&lt;T&gt;::value % 8 == 0), 5 array_aligned&lt;T,N&gt;, 6 array_subbyte&lt;T,N&gt;&gt;::type; 7 using iterator = typename Storage::iterator; 8 using reference = typename iterator_traits&lt;iterator&gt;::reference; 9 using element_type = typename iterator_traits&lt;iterator&gt;::element_type; 10 using value_type = typename iterator_traits&lt;iterator&gt;::value_type; 11 Storage storage_; 12 13 CUTE_HOST_DEVICE constexpr auto begin() const { return storage_.begin(); } 14 CUTE_HOST_DEVICE constexpr auto begin() { return storage_.begin(); } 15}; ViewEngine &amp; ConstViewEngine 这两种是不持有数据的 Engine，类似于 std::span 或 std::string_view。它们只保存一个迭代器，不管理迭代器背后的内存生命周期。
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-07-03 17:00:38 +0800 +0800'>2026年7月3日</span>&nbsp;·&nbsp;<span>阅读此文大概需要27分钟</span>&nbsp;·&nbsp;<span>liyuu1ove_</span></footer>
-  <a class="entry-link" aria-label="post link to CuTe学习3-Tensor" href="http://localhost:1313/technical-blog/cute-starter-3/"></a>
-</article>
-<footer class="page-footer">
-  <nav class="pagination">
-    <a class="next" href="http://localhost:1313/categories/technical-blog/page/2/">下一页&nbsp;&nbsp;»
-    </a>
-  </nav>
-</footer>
-    </main>
-    
-<footer class="footer">
-        <span>&copy; 2026 <a href="http://localhost:1313/">鲤鱼爱的神秘小屋</a></span> · 
-
-    
-    
-    <span>
-        Powered by
-        <a href="https://gohugo.io/?utm_source=papermod" rel="noopener" target="_blank">Hugo</a> &
-        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
-    </span>
-</footer>
-<a href="#top" id="top-link" class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey="g">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up">
-        <polyline points="17 11 12 6 7 11"></polyline>
-        <polyline points="17 18 12 13 7 18"></polyline>
-    </svg>
-</a>
-
-<script>
-    let menu = document.getElementById('menu');
-    if (menu) {
-        
-        const scrollPosition = localStorage.getItem("menu-scroll-position");
-        if (scrollPosition) {
-            menu.scrollLeft = parseInt(scrollPosition, 10);
-        }
-        
-        menu.onscroll = function () {
-            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
-        }
-    }
-
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener("click", function (e) {
-            e.preventDefault();
-            var id = this.getAttribute("href").substr(1);
-            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
-                    behavior: "smooth"
-                });
-            } else {
-                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
-            }
-            if (id === "top") {
-                history.replaceState(null, null, " ");
-            } else {
-                history.pushState(null, null, `#${id}`);
-            }
-        });
-    });
-
-</script>
-<script>
-    var toplink = document.getElementById("top-link");
-    window.onscroll = function () {
-        const scrollThreshold = window.innerHeight;
-        if (document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold) {
-            toplink.classList.remove("hidden");
-        } else {
-            toplink.classList.add("hidden");
-        }
-    };
-
-</script>
-<script>
-    document.getElementById("theme-toggle").addEventListener("click", () => {
-        const html = document.querySelector("html");
-        if (html.dataset.theme === "dark") {
-            html.dataset.theme = 'light';
-            localStorage.setItem("pref-theme", 'light');
-        } else {
-            html.dataset.theme = 'dark';
-            localStorage.setItem("pref-theme", 'dark');
-        }
-    })
-
-</script>
-</body>
-
-</html>
+ArrayEngine ArrayEngine 是持有数据的 Engine。它把数据作为 Tensor 对象自身的一部分保存下来，语义上接近 std::array&lt;T, N>。根据元素类型是否按整字节存储，ArrayEngine 会选择不同的底层存储：
+array_aligned&lt;T, N>：用于 sizeof_bits&lt;T> 是 8 的倍数的类型，例如 float、half、int8_t 等。 array_subbyte&lt;T, N>：用于 sub-byte 类型，例如 FP4、INT4 这类不足8-bit/1-byte的元素。 1template &lt;class T, size_t N> 2struct ArrayEngine 3{ 4 using Storage = typename conditional&lt;(sizeof_bits&lt;T>::value % 8 == 0), 5 array_aligned&lt;T,N>, 6 array_subbyte&lt;T,N>>::type; 7 using iterator = typename Storage::iterator; 8 using reference = typename iterator_traits&lt;iterator>::reference; 9 using element_type = typename iterator_traits&lt;iterator>::element_type; 10 using value_type = typename iterator_traits&lt;iterator>::value_type; 11 Storage storage_; 12 13 CUTE_HOST_DEVICE constexpr auto begin() const { return storage_.begin(); } 14 CUTE_HOST_DEVICE constexpr auto begin() { return storage_.begin(); } 15}; ViewEngine & ConstViewEngine 这两种是不持有数据的 Engine，类似于 std::span 或 std::string_view。它们只保存一个迭代器，不管理迭代器背后的内存生命周期。
+...</p></div><footer class=entry-footer><span title='2026-07-03 17:00:38 +0800 CST'>2026年7月3日</span>&nbsp;·&nbsp;<span>阅读此文大概需要27分钟</span>&nbsp;·&nbsp;<span>liyuu1ove_</span></footer><a class=entry-link aria-label="post link to CuTe学习3-Tensor" href=https://liyuu1ove.github.io/technical-blog/cute-starter-3/></a></article><article class="post-entry tag-entry"><header class=entry-header><h2 class=entry-hint-parent>CuTe学习2-Layout Algebra</h2></header><div class=entry-content><p>Layout Algebra 既然聊到了代数这个词，我们在介绍CuTe的代数运算之前，先简单讲一下CuTe代数的抽象代数本质。作者也仅仅对抽象代数略有了解，在此介绍有关概念仅为建立有关CuTe的直觉，和使用方法基本无关。
+我们日常使用的初等代数是建立在加法阿贝尔群和除0的乘法阿贝尔群和交换律之上的，这个数学结构被称作实数域。但是CuTe所定义的数学结构并不满足群的定义（更不满足阿贝尔群的定义），CuTe更像是幺半群，只具有封闭性，结合律和单位元的特征。更直观的描述是，CuTe的运算不符合交换律和不具有可逆性。所以我们在进行操作layout的时候，需要严格按照逻辑顺序进行操作。
+好了，题外话就说到这里。让我们进入正题。值得一提的是，本章讲到的api基本上是比较底层的运算规则，在编程中CuTe代数是对程序员透明的，编程中使用的是更高阶的，具有特定语义的api。单开一章是希望建立CuTe编程的直觉，同时这些内容也比较难，不理解大可不必深究。
+Coalesce 在上一章的介绍里面，我们讲了Layout实际上是逻辑坐标到offset的映射。coalesce的作用是简化这个映射。我们来举一个例子。这个操作基本上是对程序员透明的，在编程中基本不会调用这个api，这个api的意义是简化坐标计算，这个简化发生在编译期模板计算时，属于CuTe的自动优化。
+1auto layout = Layout&lt;Shape &lt;_2,_6>, 2 Stride&lt;_1,_2>>{}; 3auto result = coalesce(layout); // _12:_1 从一维的内存排布上看，(_2,_6):(_1,_2)对应的映射，和_12:_1这个1D张量对应的映射完全一样，后者更简单的描述了Layout的映射。所以coalesce简单来讲就是把复杂的高维张量，在维持原映射关系不变的前提下，展平到低维的向量上。注意，这里的展平和pytorch api：torch.flatten()完全不同，后者会改变这个张量的形状，但是CuTe coalesce是完全透明的，在我们看来Layout完全不会改变。当然，CuTe也不是无脑展开所有张量，CuTe内部有一套static assert的规则，只有步长连续的高维张量才会被展平。
+Coalesce的好处有两个。首先是可以应用向量化（LDG.128）。在展平之前CuTe和编译器可能还会担心跨维度在内存内是否连续，在使用自动展平后，CuTe 就能一眼看出最内层维度的连续长度是多少，从而自动应用最高效的向量化指令。其次是尺寸为_1的维度在编译期会被自动忽略，这就为内存偏移计算提供了方便。
+Composition Composition是CuTe层次化结构(CTA->Warp->Thread)的基础。在 CuTe 中，Composition 的本质是用一个 Layout 的逻辑空间去重新解释（或者说约束）另一个 Layout 的逻辑空间。如果用数学公式来表达，它其实就是函数的复合（Function Composition）。文字描述可能有些晦涩难懂。我们在这里使用一个CuTe官方例子来说明Composition。
+1R(c) := A(B(c)) 2 3Example 4A = (6,2):(8,2) 5B = (4,3):(3,1) 6 7R( 0) = A(B( 0)) = A(B(0,0)) = A( 0) = A(0,0) = 0 8R( 1) = A(B( 1)) = A(B(1,0)) = A( 3) = A(3,0) = 24 9R( 2) = A(B( 2)) = A(B(2,0)) = A( 6) = A(0,1) = 2 10R( 3) = A(B( 3)) = A(B(3,0)) = A( 9) = A(3,1) = 26 11R( 4) = A(B( 4)) = A(B(0,1)) = A( 1) = A(1,0) = 8 12R( 5) = A(B( 5)) = A(B(1,1)) = A( 4) = A(4,0) = 32 13R( 6) = A(B( 6)) = A(B(2,1)) = A( 7) = A(1,1) = 10 14R( 7) = A(B( 7)) = A(B(3,1)) = A(10) = A(4,1) = 34 15R( 8) = A(B( 8)) = A(B(0,2)) = A( 2) = A(2,0) = 16 16R( 9) = A(B( 9)) = A(B(1,2)) = A( 5) = A(5,0) = 40 17R(10) = A(B(10)) = A(B(2,2)) = A( 8) = A(2,1) = 18 18R(11) = A(B(11)) = A(B(3,2)) = A(11) = A(5,1) = 42 复合后的R仍然是一个从逻辑坐标到内存offset的映射，因此它本身也可以被描述成一个Layout：R = ((2,2),3):((24,2),8)。这里R的逻辑坐标空间来自B，也就是说，原本可以传给B的坐标，现在都可以传给R，所以自然B和R是compatible的；区别在于R(c)会先用B(c)得到中间坐标，再用A把这个中间坐标映射到最终offset。这就是composition的数学解释。下面我们用一个更具体的例子说明composition的作用，并加深对composition的认识。
+Ex.1 Mapping 2D matrix to a Thread Array 现在我们有8个线程组成的 Thread Array，希望用它来处理一个4*4的matrix。为了让例子简单，我们先假设每个线程处理2个元素，这样8个线程正好覆盖16个元素。
+我们可以先定义矩阵本身的Layout。
+1auto matrix = make_layout(make_shape(_4{}, _4{}), 2 make_stride(_4{}, _1{})); 然后定义一个线程侧的Layout。这个Layout的逻辑坐标是(tid, vid)，其中tid表示线程编号，vid表示该线程内部处理的第几个元素。我们希望线程0处理第0和第8个逻辑元素，线程1处理第1和第9个逻辑元素，以此类推。
+...</p></div><footer class=entry-footer><span title='2026-06-25 16:35:03 +0800 CST'>2026年6月25日</span>&nbsp;·&nbsp;<span>阅读此文大概需要31分钟</span>&nbsp;·&nbsp;<span>liyuu1ove_</span></footer><a class=entry-link aria-label="post link to CuTe学习2-Layout Algebra" href=https://liyuu1ove.github.io/technical-blog/cute-starter-2/></a></article><article class="post-entry tag-entry"><header class=entry-header><h2 class=entry-hint-parent>集合通讯学习1-NCCL与集合通讯原语</h2></header><div class=entry-content><p>NCCL 上一篇文章介绍了分布式计算和硬件网络，这一篇我们终于进入集合通讯本身。在这一篇里我们简单介绍NCCL和通讯原语，不做过多的拓扑感知优化算法介绍。
+在ML system里，NCCL（NVIDIA Collective Communication Library）几乎是绕不开的组件。PyTorch DDP、Megatron-LM、DeepSpeed、vLLM等系统里大量跨GPU通信最终都会落到NCCL或者类似的通信库上。
+NCCLw为我们提供了足够的抽象，但它背后真正发生的是多个rank上的GPU按照某种通信算法，把显存中的tensor通过NVLink、PCIe、InfiniBand或者RoCE交换出去，再把结果写回显存。
+在这节中我们简要介绍NCCL里面的一些概念和API，然后介绍现在NV生态中主流的通信库，具体的代码和实验将留在下几章。
+NCCL API NCCL里的几个基础概念需要先说清楚：rank、communicator、stream、buffer。
+Rank表示当前进程或当前GPU在通信组里的编号。如果一个通信组里有p个rank，那么rank编号通常是0 ~ p-1。集合通讯的语义都建立在rank集合之上。
+1rank 0 -> GPU0 2rank 1 -> GPU1 3rank 2 -> GPU2 4rank 3 -> GPU3 Communicator表示一组rank共同参与通信的上下文。它记录了这个通信组中有多少rank、当前rank是谁、对应哪张CUDA device，以及NCCL为这组rank建立的内部连接状态。可以把它粗略理解为MPI里的MPI_Comm。
+创建communicator时，一般需要先在某个进程中生成一个ncclUniqueId，然后把这个ID通过MPI、socket、文件系统或者其他CPU侧通信方式分发给所有rank。每个rank拿到同一个ID之后，再调用ncclCommInitRank加入同一个通信组。
+1ncclUniqueId id; 2ncclGetUniqueId(&amp;id); 3 4// broadcast id to all ranks by MPI/socket/etc. 5 6ncclComm_t comm; 7ncclCommInitRank(&amp;comm, nranks, id, rank); 这里有一个很容易忽略的点：NCCL本身负责GPU之间的高速通信，但communicator初始化时的ncclUniqueId分发通常仍然需要依赖CPU侧的进程管理系统。也就是说，NCCL不是一个完整的分布式任务启动框架，它通常和MPI、torchrun、Kubernetes、Slurm等系统一起使用。
+CUDA Stream表示通信操作在哪个CUDA stream上提交。NCCL的collective API一般都会接收一个cudaStream_t stream参数。这意味着NCCL通信和普通CUDA kernel一样，进入CUDA stream的执行序列中。
+1ncclAllReduce(sendbuff, recvbuff, count, 2 ncclFloat, ncclSum, comm, stream); 如果这个stream上前面有计算kernel，那么通信会等待前面的kernel完成；如果后面还有计算kernel，那么后面的kernel会等待通信完成。这个设计让NCCL天然可以参与计算通信重叠，但是否真的能重叠，还取决于stream组织、数据依赖、kernel资源占用和硬件通信能力。
+Buffer就是参与通信的显存地址。NCCL API通常接收sendbuff和recvbuff。有些操作支持in-place，也就是输入输出使用同一块buffer；有些操作不支持，或者对in-place位置有特殊要求。
+以AllReduce为例：
+1ncclAllReduce(sendbuff, 2 recvbuff, 3 count, 4 ncclFloat, 5 ncclSum, 6 comm, 7 stream); 它的意思是：所有rank都提供一段长度为count的float数组，对每个位置做sum，然后每个rank都得到一份完全相同的结果。
+...</p></div><footer class=entry-footer><span title='2026-06-15 16:39:20 +0800 CST'>2026年6月15日</span>&nbsp;·&nbsp;<span>阅读此文大概需要31分钟</span>&nbsp;·&nbsp;<span>liyuu1ove_</span></footer><a class=entry-link aria-label="post link to 集合通讯学习1-NCCL与集合通讯原语" href=https://liyuu1ove.github.io/technical-blog/collective-communication-starter-1/></a></article><article class="post-entry tag-entry"><header class=entry-header><h2 class=entry-hint-parent>集合通讯学习0-分布式计算与硬件网络</h2></header><div class=entry-content><p>写在前面 在讨论集合通讯之前，我们先把视角从单张GPU拉远一点。
+分布式计算并不是机器学习时代才出现的概念。在更早的互联网服务和传统分布式系统中，机器之间的通信更多是围绕“请求-响应”展开的。比如一个Web服务调用用户服务，一个订单服务调用库存服务，或者一个计算节点向存储节点请求一段数据。这类通信通常可以抽象成RPC（Remote Procedure Call）。
+1Client -> RPC Request -> Server 2Client &lt;- RPC Response &lt;- Server RPC的核心目标是把远端调用包装得像本地函数调用一样。开发者关心的是接口、序列化、超时、重试、负载均衡和服务治理。它的通信模式通常是点对点的：一个客户端请求一个服务端，或者少量服务之间互相调用。即使底层系统很复杂，单次通信的语义仍然比较像“我问你答”。
+而机器学习训练中的通信有些不同。一个训练任务不是几台服务之间偶尔传几条业务消息，而是大量计算设备在每一个step里反复交换张量。尤其是进入大模型时代之后，Scaling Law让大家逐渐形成了一个朴素但昂贵的共识：在数据、模型和计算量合理匹配的前提下，更大的模型、更大的数据集和更多的训练算力通常能带来更强的模型能力。
+这件事直接改变了训练系统的形态。早期很多模型可以在单张GPU上训练，后来变成单机多卡，再后来变成多机多卡，最后演变成上千甚至上万张GPU协同训练。模型参数量从几千万、几亿增长到数百亿、数千亿甚至更大时，单张GPU不再只是“训练慢一点”，而是根本放不下完整模型、优化器状态和中间激活。
+这张图片上的参数量还停留在几B级别，deepseek-v4-pro已经有1.6T参数了。
+但是当模型参数、训练数据、batch size或者吞吐需求超过单张GPU能够承载的范围时，这个过程就会被拆到多张GPU、多个节点甚至整个机群上执行。此时问题就从“如何让一个kernel跑得快”，变成了“如何让一群计算设备像一个整体一样工作”。训练系统里的通信也从传统RPC式的请求响应，变成了高频、规则、带宽敏感的张量搬运。
+集合通讯（Collective Communication）就是这个问题中最核心的一块。它关心的不是某一个rank向另一个rank发送一条消息，而是一组rank如何协同完成广播、归约、聚合、切分等通信模式。比如数据并行训练中最常见的梯度同步，本质上就是一次AllReduce。
+这也是为什么近几年大模型公司越来越重视训练infra。DeepSeek被称为宇宙最强infra厂，并不是因为它发布了一个强模型，而是把模型结构、低精度训练和通信系统放在一起做了很强的协同优化。以DeepSeek-V3为例，它在H800集群上训练大规模MoE模型，同时使用FP8混合精度训练、面向MoE的通信优化、计算通信重叠以及更贴合硬件约束的网络组织方式，把硬件纳入模型结构设计。这类工作说明，大模型训练已经不是单纯堆GPU的问题，而是模型、算法、编译、通信库和数据中心网络共同参与的系统工程。
+这篇文章作为集合通讯的第一篇，先介绍集合通讯背后的分布式计算语境和硬件网络。因为集合通讯的性能很少只由“调用了哪个函数”决定，它通常同时受算法拓扑、链路带宽、网络延迟、PCIe/NVLink/IB/RoCE等硬件路径影响。
+Strong-Scaling and Weak-Scaling 讨论分布式性能时，经常会看到两个概念：Strong Scaling和Weak Scaling。
+Strong Scaling指固定问题规模，增加计算资源，观察总耗时是否下降。
+1固定训练数据量 / 固定模型 / 固定global batch size 2 31 GPU -> 100 min 42 GPU -> 55 min 54 GPU -> 32 min 68 GPU -> 25 min 理想情况下，GPU数量翻倍，训练时间减半。但现实中很难做到。因为每张GPU承担的计算量变少后，通信、同步、调度等开销占比会越来越高。当GPU数量继续增加时，新增GPU带来的计算收益可能被通信开销吃掉。
+...</p></div><footer class=entry-footer><span title='2026-06-11 16:26:55 +0800 CST'>2026年6月11日</span>&nbsp;·&nbsp;<span>阅读此文大概需要24分钟</span>&nbsp;·&nbsp;<span>liyuu1ove_</span></footer><a class=entry-link aria-label="post link to 集合通讯学习0-分布式计算与硬件网络" href=https://liyuu1ove.github.io/technical-blog/collective-communication-starter-0/></a></article><article class="post-entry tag-entry"><header class=entry-header><h2 class=entry-hint-parent>CuTe学习1-Layout</h2></header><div class=entry-content><p>写在前面-张量的形式化表达 计算机中的内存是连续的一维空间，而在BLAS或者深度学习中我们需要二维、甚至更高维的张量描述。探究如何高效便捷的将逻辑张量映射到内存中经历了多个阶段。
+BLAS的row/col-major + leading dimension描述阶段。这一阶段对现代硬件和BLAS库产生了深远影响，比如wmma::row_major等指令。 Tensor单调描述阶段。即使用shape + stride描述Tensor。PyTorch ATensor 就用的是这种设计模式。这种设计模式的问题是底层的储存是且必须是扁平且致密的，这个特性就不适应现代机器学习的张量形状。 Tensor层次化描述阶段。Hierarchy Tensor是在2023年，在Graphene这篇论文中提出的。Hierarchy Tensor是指非致密的、多层级嵌套的张量结构。在普通Tensor里，矩阵的每个元素必须是一个标量（e.g. a float）。而在 Hierarchy Tensor 逻辑中，张量的某个元素本身可能又是一个完整的张量(e.g. (2,3))，且各元素的储存在内存中不必连续。 CuTe利用Hierarchy Tensor进行Tensor描述和计算。阅读Graphene原文有助于理解CuTe Layout Algebra。
+本文遵循CuTe的notation。使用带下划线的数字(e.g. _3)表示静态整数，不带下划线的数字(e.g. 3)表示动态整数，使用Shape:Stride表示Layout，使用嵌套的括号表示Tuple的层级(e.g. (2,(3,4)) )。本文的张量并不特指CuTe中的Tensor，绝大多数指layout描述形状对应的张量。
+CuTe 类型与概念 静态整型 CuTe的绝大多数逻辑都建立在静态整型上面(Static integers or “compile-time integers”)。注意，这里使用了整型而不是整数，CuTe的Int&lt;>是一个类模板，是cute::integral_constant&lt;int, N>的别名。Int&lt;1>的是这个类模板的特化类型，而不是一个整数，它的本质是一个类型标签，用于模板参数传递、类型推导或者函数签名中。而如果需要作为函数参数传入，则需要将其实例化，实例化的语法是Int&lt;1>{}。同时CuTe为类模板重载了强制类型转换运算符与()运算符，使类模板对象也可以参与整数计算。再一次把实现的代码贴在这里，理解其写法有助于巩固TMP的语法和理解类模板和对象的区别。
+include/cute/numeric/integral_constant.hpp
+1// A constant value: short name and type-deduction for fast compilation 2template &lt;auto v> 3struct C { 4 using type = C&lt;v>; 5 static constexpr auto value = v; 6 using value_type = decltype(v); 7 CUTE_HOST_DEVICE constexpr operator value_type() const noexcept { return value; } 8 CUTE_HOST_DEVICE constexpr value_type operator()() const noexcept { return value; } 9}; 10// alias 11template &lt;int v> 12using Int = C&lt;v>; 13 14using _0 = Int&lt;0>; 与静态整型相对的是动态整型，int、size_t、uint16_t等被std::is_integral&lt;T>接受的均在CuTe中被当作动态整型。这里有一个十分经典的疑问。
+...</p></div><footer class=entry-footer><span title='2026-05-29 12:00:00 +0800 CST'>2026年5月29日</span>&nbsp;·&nbsp;<span>阅读此文大概需要21分钟</span>&nbsp;·&nbsp;<span>liyuu1ove_</span></footer><a class=entry-link aria-label="post link to CuTe学习1-Layout" href=https://liyuu1ove.github.io/technical-blog/cute-starter-1/></a></article><footer class=page-footer><nav class=pagination><a class=next href=https://liyuu1ove.github.io/categories/technical-blog/page/2/>下一页&nbsp;&nbsp;»</a></nav></footer></main><footer class=footer><span>&copy; 2026 <a href=https://liyuu1ove.github.io/>鲤鱼爱的神秘小屋</a></span> ·
+<span>Powered by
+<a href="https://gohugo.io/?utm_source=papermod" rel=noopener target=_blank>Hugo</a> &
+        <a href=https://github.com/adityatelange/hugo-PaperMod/ rel=noopener target=_blank>PaperMod</a></span></footer><a href=#top id=top-link class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey=g><svg viewBox="0 0 24 24" fill="none" stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up"><polyline points="17 11 12 6 7 11"/><polyline points="17 18 12 13 7 18"/></svg>
+</a><script>let menu=document.getElementById("menu");if(menu){const e=localStorage.getItem("menu-scroll-position");e&&(menu.scrollLeft=parseInt(e,10)),menu.onscroll=function(){localStorage.setItem("menu-scroll-position",menu.scrollLeft)}}document.querySelectorAll('a[href^="#"]').forEach(e=>{e.addEventListener("click",function(e){e.preventDefault();var t=this.getAttribute("href").substr(1);window.matchMedia("(prefers-reduced-motion: reduce)").matches?document.querySelector(`[id='${decodeURIComponent(t)}']`).scrollIntoView():document.querySelector(`[id='${decodeURIComponent(t)}']`).scrollIntoView({behavior:"smooth"}),t==="top"?history.replaceState(null,null," "):history.pushState(null,null,`#${t}`)})})</script><script>var toplink=document.getElementById("top-link");window.onscroll=function(){const e=window.innerHeight;document.body.scrollTop>e||document.documentElement.scrollTop>e?toplink.classList.remove("hidden"):toplink.classList.add("hidden")}</script><script>document.getElementById("theme-toggle").addEventListener("click",()=>{const e=document.querySelector("html");e.dataset.theme==="dark"?(e.dataset.theme="light",localStorage.setItem("pref-theme","light")):(e.dataset.theme="dark",localStorage.setItem("pref-theme","dark"))})</script></body></html>
