@@ -1,25 +1,28 @@
 +++
 title = 'About Me'
-description = 'Profile, research interests, education, and internships'
+description = 'Research interests, education, and industry experience'
 
 [[education]]
-period = '2022 - 2026'
-title = 'B.S. in Microelectronics Science and Engineering, Huazhong University of Science and Technology'
+period = '2026–Present'
+title = 'Institute of Science Tokyo'
+detail = 'Master’s program in Computer Science'
 
 [[education]]
-period = '2025 - 2026'
-title = 'Visiting Student in Dept. of EECS, University of California, Berkeley '
+period = '2025–2026'
+title = 'University of California, Berkeley'
+detail = 'Visiting student, Department of Electrical Engineering and Computer Sciences'
 
 [[education]]
-period = '2026 - now'
-title = 'Master Student in Division of Computer Science, Institute of Science Tokyo'
+period = '2022–2026'
+title = 'Huazhong University of Science and Technology'
+detail = 'B.S. in Microelectronics Science and Engineering'
 
 [[internships]]
-period = '2026.03 - now'
-title = 'Kernel Development @Xingyun IC'
-detail = 'Working on narrow precision gemm such as FP8 and FP4 block-scaled.'
+period = 'Mar–Sep 2026'
+title = 'GPU Kernel Development Intern, Xingyun IC'
+detail = 'I used CuTe to develop GPU kernels for quantized and grouped matrix multiplication, including block-scaled NVFP4 and MXFP4 kernels.'
 +++
 
-Hi! I am Fangyao Zhao, a graduate student in Computer Science. My research interests lies in the intersection of HPC and ML，I work on optimizing kernels on large scale LLM training.
+I am a master’s student in computer science at Institute of Science Tokyo and a member of the [Yokota Lab](https://www.rio.scrc.iir.isct.ac.jp/en/index.html).
 
-
+My research focuses on high-performance computing and machine learning systems. I develop GPU kernels for computation and communication across multiple GPUs to accelerate the training of large language models.
